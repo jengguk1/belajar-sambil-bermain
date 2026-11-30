@@ -599,7 +599,7 @@ async function init() {
       tampilkanPesan('Akun belum disetujui admin.');
       return;
     }
-    isAdmin = p.role === 'admin';
+    isAdmin = p.role === 'admin' || p.jenis === 'guru_mapel';
     namaSaya = p.nama || 'Siswa';
     const tingkatSaya = p.kelas ? p.kelas.tingkat : null;
 
@@ -895,5 +895,6 @@ init();
 
 </script>
 <script>mulaiAplikasi();</script>
+<script src="akses.js"></script>
 </body>
 </html>

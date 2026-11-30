@@ -305,7 +305,7 @@ async function muat() {
     }
     let tingkat = p.kelas ? p.kelas.tingkat : null;
     const kelasParam = params.get('kelas');
-    if (p.role === 'admin' && kelasParam) tingkat = parseInt(kelasParam, 10);
+    if ((p.role === 'admin' || p.jenis === 'guru_mapel') && kelasParam) tingkat = parseInt(kelasParam, 10);
     if (!tingkat) {
       card.innerHTML = '<div class="state-msg">Kelas kamu belum diatur. Hubungi admin.</div>';
       return;
@@ -420,5 +420,6 @@ function tampilkanHasil() {
 muat();
 </script>
 <script>mulaiAplikasi();</script>
+<script src="akses.js"></script>
 </body>
 </html>

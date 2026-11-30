@@ -279,6 +279,15 @@
   .mini-btn.reject { background: var(--red); color: white; }
   .mini-btn.kick { background: #888; color: white; }
   .empty-note { color: #7A6A45; font-size: 0.85rem; font-style: italic; }
+  /* ---- jenis akun guru ---- */
+  .jenis-tag { display: inline-block; font-size: .66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-left: 6px; background: #2b6cb0; color: #fff; vertical-align: middle; }
+  .jenis-tag.baru { background: #e08a00; }
+  .jenis-row { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .mapel-box { display: none; flex-basis: 100%; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
+  .mapel-box label { font-size: .76rem; background: rgba(120,140,170,.25); padding: 3px 8px; border-radius: 8px; cursor: pointer; }
+  .seg { display: flex; gap: 8px; }
+  .seg-btn { flex: 1; padding: 10px; border-radius: 12px; border: 2px solid #c9a24a; background: #fff; color: #0B2A4A; font-weight: 800; font-size: .95rem; cursor: pointer; }
+  .seg-btn.active { background: #F5C542; }
 </style>
 </head>
 <body>
@@ -298,6 +307,10 @@
     <!-- PANEL DAFTAR -->
     <div class="panel active" id="panel-daftar">
       <div class="field">
+        <label>Daftar sebagai</label>
+        <div class="seg"><button type="button" class="seg-btn active" id="jenis-d-siswa" onclick="pilihJenisDaftar('siswa')">Siswa</button><button type="button" class="seg-btn" id="jenis-d-guru" onclick="pilihJenisDaftar('guru')">Guru</button></div>
+        </div>
+        <div class="field">
         <label>Nama</label>
         <input type="text" id="d-nama" placeholder="Nama lengkap anak">
       </div>
@@ -319,7 +332,7 @@
           <button class="pw-toggle" onclick="togglePw('d-pass2', this)">Lihat</button>
         </div>
       </div>
-      <div class="field">
+      <div class="field" id="field-d-kelas">
         <label>Kelas</label>
         <select id="d-kelas">
           <option value="">Memuat daftar kelas...</option>
@@ -425,6 +438,14 @@ async function muatKelas() {
 muatKelas();
 
 // DAFTAR
+let jenisDaftar = 'siswa';
+function pilihJenisDaftar(j) {
+  jenisDaftar = j;
+  document.getElementById('jenis-d-siswa').classList.toggle('active', j === 'siswa');
+  document.getElementById('jenis-d-guru').classList.toggle('active', j === 'guru');
+  document.getElementById('d-nama').placeholder = j === 'guru' ? 'Nama lengkap guru' : 'Nama lengkap anak';
+  document.getElementById('field-d-kelas').style.display = j === 'guru' ? 'none' : '';
+}
 async function daftar() {
   const nama = document.getElementById('d-nama').value.trim();
   const email = document.getElementById('d-email').value.trim();
@@ -433,8 +454,9 @@ async function daftar() {
   const idKelas = document.getElementById('d-kelas').value;
   const btn = document.getElementById('btn-daftar');
 
-  if (!nama || !email || !pass || !pass2 || !idKelas) {
-    showMsg('msg-daftar', 'Semua kolom wajib diisi, termasuk pilih kelas.', 'err');
+  const guru = jenisDaftar === 'guru';
+  if (!nama || !email || !pass || !pass2 || (!guru && !idKelas)) {
+    showMsg('msg-daftar', guru ? 'Semua kolom wajib diisi.' : 'Semua kolom wajib diisi, termasuk pilih kelas.', 'err');
     return;
   }
   if (pass.length < 6) {
@@ -464,7 +486,8 @@ async function daftar() {
       id: uid,
       nama: nama,
       email: email,
-      id_kelas: idKelas
+      id_kelas: guru ? null : idKelas,
+      jenis: guru ? 'guru_baru' : 'siswa'
     });
     if (errProfil) {
       if (errProfil.message.toLowerCase().includes('duplicate')) {
@@ -473,7 +496,7 @@ async function daftar() {
       throw errProfil;
     }
 
-    showMsg('msg-daftar', 'Akun berhasil dibuat! Menunggu persetujuan admin sebelum bisa dipakai. Silakan pindah ke tab "Masuk".', 'ok');
+    showMsg('msg-daftar', guru ? 'Akun guru berhasil dibuat! Admin akan menentukan jenis akunmu (guru kelas atau guru mapel) lalu menyetujuinya. Silakan pindah ke tab "Masuk".' : 'Akun berhasil dibuat! Menunggu persetujuan admin sebelum bisa dipakai. Silakan pindah ke tab "Masuk".', 'ok');
     document.getElementById('d-nama').value = '';
     document.getElementById('d-email').value = '';
     document.getElementById('d-pass').value = '';
@@ -512,7 +535,7 @@ async function masuk() {
     document.getElementById('msg-masuk').classList.remove('show');
     document.getElementById('area-welcome').style.display = 'block';
     document.getElementById('w-nama').textContent = profilData.nama;
-    document.getElementById('w-role').textContent = profilData.role === 'admin' ? 'ADMIN' : 'SISWA';
+    document.getElementById('w-role').textContent = labelAkun(profilData);
 
     const statusEl = document.getElementById('w-status-msg');
     const btnLanjut = document.getElementById('btn-lanjut');
@@ -539,6 +562,42 @@ async function masuk() {
   }
 }
 
+
+// ---- jenis akun guru (ditentukan admin) ----
+const DAFTAR_MAPEL = [['matematika', 'Matematika'], ['bahasa_indonesia', 'Bahasa Indonesia'], ['ipas', 'IPAS'], ['pendidikan_pancasila', 'Pend. Pancasila'], ['pai', 'PABP (PAI)'], ['bahasa_inggris', 'Bahasa Inggris']];
+function namaMapel(m) { const x = DAFTAR_MAPEL.find((e) => e[0] === m); return x ? x[1] : m; }
+function labelJenis(p) {
+  if (p.jenis === 'guru_baru') return '<span class="jenis-tag baru">Guru · belum ditentukan</span>';
+  if (p.jenis === 'guru_kelas') return '<span class="jenis-tag">Guru Kelas</span>';
+  if (p.jenis === 'guru_mapel') return '<span class="jenis-tag">Guru Mapel · ' + (p.mapel_diampu || []).map(namaMapel).join(', ') + '</span>';
+  return '';
+}
+function labelAkun(p) { return p.role === 'admin' ? 'ADMIN' : (p.jenis === 'guru_kelas' ? 'GURU KELAS' : p.jenis === 'guru_mapel' ? 'GURU MAPEL' : p.jenis === 'guru_baru' ? 'GURU (MENUNGGU ADMIN)' : 'SISWA'); }
+function kontrolJenis(p, aw) {
+  const cur = p.jenis || 'siswa', opsi = [['siswa', 'Siswa'], ['guru_kelas', 'Guru Kelas'], ['guru_mapel', 'Guru Mapel']];
+  const pil = (cur === 'guru_baru' ? '<option value="" selected>— tentukan jenis akun —</option>' : '') + opsi.map((o) => '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>').join('');
+  const box = DAFTAR_MAPEL.map((m) => '<label><input type="checkbox" value="' + m[0] + '"' + ((p.mapel_diampu || []).indexOf(m[0]) >= 0 ? ' checked' : '') + '> ' + m[1] + '</label>').join('');
+  return '<div class="jenis-row"><select class="mini-select" id="jenis-sel-' + aw + p.id + '" onchange="tampilBoxMapel(\'' + aw + '\',\'' + p.id + '\')">' + pil + '</select>' +
+    '<button class="mini-btn kick" onclick="simpanJenis(\'' + aw + '\',\'' + p.id + '\')">Simpan Jenis</button>' +
+    '<div class="mapel-box" id="mapel-box-' + aw + p.id + '"' + (cur === 'guru_mapel' ? ' style="display:flex"' : '') + '>' + box + '</div></div>';
+}
+function tampilBoxMapel(aw, id) { const v = document.getElementById('jenis-sel-' + aw + id).value; document.getElementById('mapel-box-' + aw + id).style.display = v === 'guru_mapel' ? 'flex' : 'none'; }
+async function simpanJenis(aw, id) {
+  const jenis = document.getElementById('jenis-sel-' + aw + id).value;
+  if (!jenis) { alert('Pilih dahulu jenis akun: Siswa, Guru Kelas, atau Guru Mapel.'); return; }
+  const upd = { jenis: jenis, mapel_diampu: [] };
+  if (jenis === 'guru_mapel') {
+    const m = Array.from(document.querySelectorAll('#mapel-box-' + aw + id + ' input:checked')).map((x) => x.value);
+    if (!m.length) { alert('Centang minimal satu mapel yang dipegang guru ini.'); return; }
+    upd.mapel_diampu = m; upd.id_kelas = null;
+  } else { const sel = document.getElementById('kelas-sel-' + aw + id); if (sel && sel.value) upd.id_kelas = sel.value; }
+  try {
+    const { error } = await sb.from('profil').update(upd).eq('id', id);
+    if (error) throw error;
+    if (aw === 'b-') muatAdminPanelBeranda(); else muatAdminPanel();
+  } catch (e) { alert('Gagal menyimpan jenis akun: ' + (e.message || e)); }
+}
+
 // PANEL ADMIN
 async function muatAdminPanel() {
   const pendingEl = document.getElementById('list-pending');
@@ -559,16 +618,17 @@ async function muatAdminPanel() {
       : pending.map(p => `
         <div class="user-row">
           <div class="top-line">
-            <div class="info"><b>${p.nama}</b>${p.email} &middot; ${p.kelas ? p.kelas.nama_kelas : '-'}</div>
+            <div class="info"><b>${p.nama}${labelJenis(p)}</b>${p.email} &middot; ${p.kelas ? p.kelas.nama_kelas : '-'}</div>
             <div class="actions">
               <button class="mini-btn approve" onclick="ubahStatus('${p.id}','approved')">Setujui</button>
               <button class="mini-btn reject" onclick="ubahStatus('${p.id}','ditolak')">Tolak</button>
             </div>
           </div>
-          <div class="kelas-row">
+          <div class="kelas-row" style="${p.jenis === 'guru_mapel' ? 'display:none' : ''}">
             <select class="mini-select" id="kelas-sel-${p.id}">${buatOpsiKelas(p.id_kelas)}</select>
             <button class="mini-btn kick" onclick="ubahKelasUser('${p.id}')">Ubah Kelas</button>
           </div>
+          ${kontrolJenis(p, '')}
         </div>`).join('');
 
     approvedEl.innerHTML = approved.length === 0
@@ -576,15 +636,16 @@ async function muatAdminPanel() {
       : approved.map(p => `
         <div class="user-row">
           <div class="top-line">
-            <div class="info"><b>${p.nama}</b>${p.email} &middot; ${p.kelas ? p.kelas.nama_kelas : '-'}</div>
+            <div class="info"><b>${p.nama}${labelJenis(p)}</b>${p.email} &middot; ${p.kelas ? p.kelas.nama_kelas : '-'}</div>
             <div class="actions">
               <button class="mini-btn kick" onclick="ubahStatus('${p.id}','pending')">Cabut Akses</button>
             </div>
           </div>
-          <div class="kelas-row">
+          <div class="kelas-row" style="${p.jenis === 'guru_mapel' ? 'display:none' : ''}">
             <select class="mini-select" id="kelas-sel-${p.id}">${buatOpsiKelas(p.id_kelas)}</select>
             <button class="mini-btn kick" onclick="ubahKelasUser('${p.id}')">Ubah Kelas</button>
           </div>
+          ${kontrolJenis(p, '')}
         </div>`).join('');
   } catch (e) {
     pendingEl.innerHTML = '<span class="empty-note">Gagal memuat: ' + (e.message || e) + '</span>';

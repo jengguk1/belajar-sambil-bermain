@@ -270,7 +270,7 @@ async function init() {
       return;
     }
     namaSaya = profilData.nama || 'Siswa';
-    const tingkat = profilData.kelas ? profilData.kelas.tingkat : null;
+    const tingkat = profilData.kelas ? profilData.kelas.tingkat : ((profilData.role === 'admin' || profilData.jenis === 'guru_mapel') ? 1 : null);
     tingkatSaya = tingkat;
     document.getElementById('info-kelas').textContent = profilData.kelas ? profilData.kelas.nama_kelas : '';
 
@@ -441,5 +441,6 @@ function mulaiUlang() {
 init();
 </script>
 <script>mulaiAplikasi();</script>
+<script src="akses.js"></script>
 </body>
 </html>

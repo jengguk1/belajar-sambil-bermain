@@ -361,6 +361,15 @@
   .kk-simpul { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 800; line-height: 1.4; }
   .kk-simpul.ok { background: #E3F6E8; color: #1D6B34; }
   .kk-simpul.err { background: #FCE4E1; color: #9B2A1D; }
+  /* ---- jenis akun guru ---- */
+  .jenis-tag { display: inline-block; font-size: .66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-left: 6px; background: #2b6cb0; color: #fff; vertical-align: middle; }
+  .jenis-tag.baru { background: #e08a00; }
+  .jenis-row { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .mapel-box { display: none; flex-basis: 100%; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
+  .mapel-box label { font-size: .76rem; background: rgba(120,140,170,.25); padding: 3px 8px; border-radius: 8px; cursor: pointer; }
+  .seg { display: flex; gap: 8px; }
+  .seg-btn { flex: 1; padding: 10px; border-radius: 12px; border: 2px solid #c9a24a; background: #fff; color: #0B2A4A; font-weight: 800; font-size: .95rem; cursor: pointer; }
+  .seg-btn.active { background: #F5C542; }
 </style>
 </head>
 <body>
@@ -561,7 +570,7 @@ async function bukaProfil() {
     document.getElementById('p-nama').value = p.nama || '';
     document.getElementById('p-email').value = p.email || '';
     if (p.id_kelas) sel.value = p.id_kelas;
-    document.getElementById('p-role').textContent = p.role === 'admin' ? 'ADMIN' : 'SISWA · ' + (p.status === 'approved' ? 'Aktif' : p.status === 'pending' ? 'Menunggu Persetujuan' : 'Ditolak');
+    document.getElementById('p-role').textContent = p.role === 'admin' ? 'ADMIN' : labelAkun(p) + ' · ' + (p.status === 'approved' ? 'Aktif' : p.status === 'pending' ? 'Menunggu Persetujuan' : 'Ditolak');
 
     if (p.role === 'admin') {
       isAdminBeranda = true;
@@ -570,7 +579,7 @@ async function bukaProfil() {
       muatAdminPanelBeranda();
     } else {
       isAdminBeranda = false;
-      document.getElementById('field-kelas').style.display = 'block';
+      document.getElementById('field-kelas').style.display = (p.jenis === 'guru_mapel' || p.jenis === 'guru_baru') ? 'none' : 'block';
       document.getElementById('admin-section-beranda').style.display = 'none';
     }
 
@@ -579,6 +588,42 @@ async function bukaProfil() {
   } catch (e) {
     document.getElementById('profil-loading').textContent = 'Gagal memuat profil: ' + (e.message || e);
   }
+}
+
+
+// ---- jenis akun guru (ditentukan admin) ----
+const DAFTAR_MAPEL = [['matematika', 'Matematika'], ['bahasa_indonesia', 'Bahasa Indonesia'], ['ipas', 'IPAS'], ['pendidikan_pancasila', 'Pend. Pancasila'], ['pai', 'PABP (PAI)'], ['bahasa_inggris', 'Bahasa Inggris']];
+function namaMapel(m) { const x = DAFTAR_MAPEL.find((e) => e[0] === m); return x ? x[1] : m; }
+function labelJenis(p) {
+  if (p.jenis === 'guru_baru') return '<span class="jenis-tag baru">Guru · belum ditentukan</span>';
+  if (p.jenis === 'guru_kelas') return '<span class="jenis-tag">Guru Kelas</span>';
+  if (p.jenis === 'guru_mapel') return '<span class="jenis-tag">Guru Mapel · ' + (p.mapel_diampu || []).map(namaMapel).join(', ') + '</span>';
+  return '';
+}
+function labelAkun(p) { return p.role === 'admin' ? 'ADMIN' : (p.jenis === 'guru_kelas' ? 'GURU KELAS' : p.jenis === 'guru_mapel' ? 'GURU MAPEL' : p.jenis === 'guru_baru' ? 'GURU (MENUNGGU ADMIN)' : 'SISWA'); }
+function kontrolJenis(p, aw) {
+  const cur = p.jenis || 'siswa', opsi = [['siswa', 'Siswa'], ['guru_kelas', 'Guru Kelas'], ['guru_mapel', 'Guru Mapel']];
+  const pil = (cur === 'guru_baru' ? '<option value="" selected>— tentukan jenis akun —</option>' : '') + opsi.map((o) => '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>').join('');
+  const box = DAFTAR_MAPEL.map((m) => '<label><input type="checkbox" value="' + m[0] + '"' + ((p.mapel_diampu || []).indexOf(m[0]) >= 0 ? ' checked' : '') + '> ' + m[1] + '</label>').join('');
+  return '<div class="jenis-row"><select class="mini-select" id="jenis-sel-' + aw + p.id + '" onchange="tampilBoxMapel(\'' + aw + '\',\'' + p.id + '\')">' + pil + '</select>' +
+    '<button class="mini-btn kick" onclick="simpanJenis(\'' + aw + '\',\'' + p.id + '\')">Simpan Jenis</button>' +
+    '<div class="mapel-box" id="mapel-box-' + aw + p.id + '"' + (cur === 'guru_mapel' ? ' style="display:flex"' : '') + '>' + box + '</div></div>';
+}
+function tampilBoxMapel(aw, id) { const v = document.getElementById('jenis-sel-' + aw + id).value; document.getElementById('mapel-box-' + aw + id).style.display = v === 'guru_mapel' ? 'flex' : 'none'; }
+async function simpanJenis(aw, id) {
+  const jenis = document.getElementById('jenis-sel-' + aw + id).value;
+  if (!jenis) { alert('Pilih dahulu jenis akun: Siswa, Guru Kelas, atau Guru Mapel.'); return; }
+  const upd = { jenis: jenis, mapel_diampu: [] };
+  if (jenis === 'guru_mapel') {
+    const m = Array.from(document.querySelectorAll('#mapel-box-' + aw + id + ' input:checked')).map((x) => x.value);
+    if (!m.length) { alert('Centang minimal satu mapel yang dipegang guru ini.'); return; }
+    upd.mapel_diampu = m; upd.id_kelas = null;
+  } else { const sel = document.getElementById('kelas-sel-' + aw + id); if (sel && sel.value) upd.id_kelas = sel.value; }
+  try {
+    const { error } = await sb.from('profil').update(upd).eq('id', id);
+    if (error) throw error;
+    if (aw === 'b-') muatAdminPanelBeranda(); else muatAdminPanel();
+  } catch (e) { alert('Gagal menyimpan jenis akun: ' + (e.message || e)); }
 }
 
 async function muatAdminPanelBeranda() {
@@ -600,16 +645,17 @@ async function muatAdminPanelBeranda() {
       : pending.map(x => `
         <div class="user-row">
           <div class="top-line">
-            <div class="info"><b>${x.nama}</b>${x.email} &middot; ${x.kelas ? x.kelas.nama_kelas : '-'}</div>
+            <div class="info"><b>${x.nama}${labelJenis(x)}</b>${x.email} &middot; ${x.kelas ? x.kelas.nama_kelas : '-'}</div>
             <div class="actions">
               <button class="mini-btn approve" onclick="ubahStatusBeranda('${x.id}','approved')">Setujui</button>
               <button class="mini-btn reject" onclick="ubahStatusBeranda('${x.id}','ditolak')">Tolak</button>
             </div>
           </div>
-          <div class="kelas-row">
+          <div class="kelas-row" style="${x.jenis === 'guru_mapel' ? 'display:none' : ''}">
             <select class="mini-select" id="kelas-sel-b-${x.id}">${buatOpsiKelas(x.id_kelas)}</select>
             <button class="mini-btn kick" onclick="ubahKelasUserBeranda('${x.id}')">Ubah Kelas</button>
           </div>
+          ${kontrolJenis(x, 'b-')}
         </div>`).join('');
 
     approvedEl.innerHTML = approved.length === 0
@@ -617,15 +663,16 @@ async function muatAdminPanelBeranda() {
       : approved.map(x => `
         <div class="user-row">
           <div class="top-line">
-            <div class="info"><b>${x.nama}</b>${x.email} &middot; ${x.kelas ? x.kelas.nama_kelas : '-'}</div>
+            <div class="info"><b>${x.nama}${labelJenis(x)}</b>${x.email} &middot; ${x.kelas ? x.kelas.nama_kelas : '-'}</div>
             <div class="actions">
               <button class="mini-btn kick" onclick="ubahStatusBeranda('${x.id}','pending')">Cabut Akses</button>
             </div>
           </div>
-          <div class="kelas-row">
+          <div class="kelas-row" style="${x.jenis === 'guru_mapel' ? 'display:none' : ''}">
             <select class="mini-select" id="kelas-sel-b-${x.id}">${buatOpsiKelas(x.id_kelas)}</select>
             <button class="mini-btn kick" onclick="ubahKelasUserBeranda('${x.id}')">Ubah Kelas</button>
           </div>
+          ${kontrolJenis(x, 'b-')}
         </div>`).join('');
   } catch (e) {
     pendingEl.innerHTML = '<span class="empty-note">Gagal memuat: ' + (e.message || e) + '</span>';
@@ -969,5 +1016,6 @@ function salinHasilKoneksi() {
 }
 </script>
 <script>mulaiAplikasi();</script>
+<script src="akses.js"></script>
 </body>
 </html>
