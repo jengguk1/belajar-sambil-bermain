@@ -89,6 +89,7 @@
 #paaPutar{display:none;position:fixed;inset:0;z-index:9;background:#0B2A4A;color:#F5C542;font:800 22px "Trebuchet MS",sans-serif;align-items:center;justify-content:center;text-align:center;padding:30px}
 #kOps{display:none;grid-template-columns:1fr 1fr;gap:10px;width:840px}.paaO{padding:12px 14px;border-radius:14px;border:3px solid #7A5A12;background:#ffd860;color:#0B2A4A;font:800 19px "Trebuchet MS",sans-serif;cursor:pointer;text-align:left}#kSoal{max-width:860px}
 #sahIsi{display:grid;grid-template-columns:repeat(4,160px);gap:10px}.paaS{padding:8px 6px;border-radius:14px;border:3px solid transparent;background:rgba(255,255,255,.14);color:#fff;font:600 14px "Trebuchet MS",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.paaS.pilih{border-color:#F5C542;background:rgba(245,197,66,.25)}.paaO:disabled{cursor:default}
+.paaO,#kSoal,#kInfo{font-family:"Trebuchet MS","Noto Naskh Arabic","Traditional Arabic","Segoe UI",sans-serif;line-height:1.45}
 @media (orientation:portrait) and (max-width:700px){#paaPutar{display:flex}}</style>
 </head>
 <body>
@@ -164,7 +165,7 @@ function gen(k, l) {
   if (t === 1) { const a = R(3, 10 * k), b = R(3, 25); return { t: '(' + a + ' + ' + b + ') × ' + c, j: (a + b) * c }; }
   const a = R(3, 10 + 3 * k), b = R(3, 10 + 2 * k), d = R(1, a * b - 1); return { t: a + ' × ' + b + ' − ' + d, j: a * b - d };
 }
-const MAPEL_NAMA = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila' };
+const MAPEL_NAMA = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila', pai: 'Pendidikan Agama Islam', bahasa_inggris: 'Bahasa Inggris' };
 const MAP = (function () { const m = new URLSearchParams(location.search).get('mapel'); return MAPEL_NAMA[m] ? m : 'matematika'; })();
 const POOL = {};
 function SM() { return DATA.stages[MAP] || (DATA.stages[MAP] = {}); }
@@ -173,11 +174,11 @@ function catat(key) { DATA.pakai.push(key); if (DATA.pakai.length > 300) DATA.pa
 async function muatPool(m) {
   if (POOL[m]) return POOL[m].length >= 4;
   try {
-    const r = await sb.from('soal').select('pertanyaan, pilihan_a, pilihan_b, pilihan_c, pilihan_d, jawaban_benar').eq('mapel', m).eq('tingkat', U.kelas).limit(300);
+    const r = await sb.from('soal').select('pertanyaan, pilihan_a, pilihan_b, pilihan_c, pilihan_d, jawaban_benar, kategori').eq('mapel', m).eq('tingkat', U.kelas).limit(300);
     if (r.error || !Array.isArray(r.data)) return false;
-    POOL[m] = r.data.map(x => ({ q: String(x.pertanyaan || '').trim(), o: [x.pilihan_a, x.pilihan_b, x.pilihan_c, x.pilihan_d].map(z => String(z == null ? '' : z).trim()), k: 'ABCD'.indexOf(String(x.jawaban_benar || '').trim().toUpperCase()), w: 0 }))
+    POOL[m] = r.data.map(x => ({ q: String(x.pertanyaan || '').trim(), o: [x.pilihan_a, x.pilihan_b, x.pilihan_c, x.pilihan_d].map(z => String(z == null ? '' : z).trim()), k: 'ABCD'.indexOf(String(x.jawaban_benar || '').trim().toUpperCase()), w: 0, tr: /mudah/i.test(x.kategori || '') ? 0 : /sulit|hots/i.test(x.kategori || '') ? 2 : 1 }))
       .filter(x => x.q && x.k >= 0 && x.o.every(t => t !== ''));
-    POOL[m].forEach(x => { x.w = x.q.length + 0.35 * x.o.join('').length; });
+    POOL[m].forEach(x => { x.w = x.tr * 10000 + x.q.length + 0.35 * x.o.join('').length; });
     return POOL[m].length >= 4;
   } catch (e) { return false; }
 }
@@ -333,8 +334,8 @@ function soalBaru() {
   $('kJudul').textContent = (G.jenis === 'pos' ? 'Pos Kuis ' + (G.idx + 1) + ' dari 5' : 'Tantangan ' + S.bn + ' ' + (4 - G.bossHp) + '/3') + ' · ' + MAPEL_NAMA[q.mapel];
   const t = q.tipe, ops = $('kOps'), ks = $('kSoal'); ops.textContent = '';
   $('kPad').style.display = t === 'a' ? 'grid' : 'none'; $('kJwb').style.display = t === 'a' ? 'block' : 'none'; ops.style.display = t === 'a' ? 'none' : 'grid';
-  ops.style.gridTemplateColumns = (t === 'c' || t === 'u') ? 'repeat(4,1fr)' : '1fr 1fr'; ks.style.whiteSpace = 'pre-line';
-  const tombol = (txt, fn) => { const b = document.createElement('button'); b.className = 'paaO'; b.textContent = txt; b.onclick = () => fn(b); ops.appendChild(b); };
+  ops.style.gridTemplateColumns = (t === 'c' || t === 'u') ? 'repeat(4,1fr)' : '1fr 1fr'; ks.style.whiteSpace = 'pre-line'; ks.dir = 'auto';
+  const tombol = (txt, fn) => { const b = document.createElement('button'); b.className = 'paaO'; b.dir = 'auto'; b.textContent = txt; b.onclick = () => fn(b); ops.appendChild(b); };
   if (t === 'a') { ks.textContent = q.t + ' = ?'; ks.style.fontSize = '56px'; $('kJwb').textContent = '_'; }
   else if (t === 'p') { ks.textContent = q.t; ks.style.fontSize = q.t.length > 140 ? '19px' : q.t.length > 70 ? '24px' : '30px'; q.ops.forEach((o, i) => tombol('ABCD'[i] + '. ' + o.t, () => kirim(i))); }
   else if (t === 'bs') { ks.textContent = q.t; ks.style.fontSize = q.t.length > 120 ? '20px' : q.t.length > 60 ? '26px' : '34px'; tombol('✅ BENAR', () => kirim(0)); tombol('❌ SALAH', () => kirim(1)); }
