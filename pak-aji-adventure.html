@@ -165,7 +165,7 @@ function gen(k, l) {
   if (t === 1) { const a = R(3, 10 * k), b = R(3, 25); return { t: '(' + a + ' + ' + b + ') × ' + c, j: (a + b) * c }; }
   const a = R(3, 10 + 3 * k), b = R(3, 10 + 2 * k), d = R(1, a * b - 1); return { t: a + ' × ' + b + ' − ' + d, j: a * b - d };
 }
-const MAPEL_NAMA = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila', pai: 'Pendidikan Agama Islam', bahasa_inggris: 'Bahasa Inggris' };
+const MAPEL_NAMA = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila', pai: 'PABP (PAI)', bahasa_inggris: 'Bahasa Inggris' };
 const MAP = (function () { const m = new URLSearchParams(location.search).get('mapel'); return MAPEL_NAMA[m] ? m : 'matematika'; })();
 const POOL = {};
 function SM() { return DATA.stages[MAP] || (DATA.stages[MAP] = {}); }
