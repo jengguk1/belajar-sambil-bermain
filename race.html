@@ -501,7 +501,7 @@ const klem = (v, a, b) => Math.max(a, Math.min(b, v));
 const BASE = 'aset-race/';
 const gambar = (id, suf) => BASE + id + (suf || '') + '.webp';
 const HALAMAN_MAPEL = 'mapel.html';
-const NAMA_MAPEL = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila' };
+const NAMA_MAPEL = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila', pai: 'PABP (PAI)', bahasa_inggris: 'Bahasa Inggris' };
 const PARAM = new URLSearchParams(window.location.search);
 const MAPEL = PARAM.get('mapel') || 'matematika';
 const JENIS_SOAL = MAPEL === 'matematika' ? 'angka' : 'pilihan';

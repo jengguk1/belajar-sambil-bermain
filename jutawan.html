@@ -303,7 +303,7 @@ function bunyiBenar() { if (bacaPengaturan().efek) { nada(659,0.1,'sine',0); nad
 function bunyiSalah() { if (bacaPengaturan().efek) nada(180,0.3,'sawtooth',0); }
 function bunyiMenang() { if (bacaPengaturan().efek) { [523,659,784,1047,1319].forEach((f,i)=>nada(f,0.18,'sine',i*0.12)); } }
 
-const NAMA_MAPEL = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila' };
+const NAMA_MAPEL = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila', pai: 'PABP (PAI)', bahasa_inggris: 'Bahasa Inggris' };
 
 // ================== GENERATOR SOAL PER MAPEL (3 tingkat: mudah/sedang/sulit-HOTS) ==================
 function pilihAcak(arr, n) { return shuffle(arr).slice(0, n); }
