@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Super Pak Aji - Belajar Sambil Bermain</title>
 <link rel="preconnect" href="https://dyxmilgvaymkbzgjtvln.supabase.co" crossorigin>
+<script src="pelacak.js"></script>
 <script>
 (function () {
   var KUNCI = 'lib_supabase_v2';
@@ -162,6 +163,11 @@
   .spa-aksi { flex-wrap:wrap; }
   .spa-aksi .spa-btn { flex:1 1 30%; padding:.5em .6em; font-size:1.05em; }
   .spa-cara { font-size:.95em; }
+
+  .spa-arab { font-family:'Scheherazade New','Amiri','Noto Naskh Arabic','Traditional Arabic','Geeza Pro','Segoe UI','Arial',serif; font-size:1.5em; line-height:1.75; unicode-bidi:isolate; font-weight:700; }
+  .spa-opsi-b .lbl { flex:0 0 auto; margin-right:.45em; }
+  .spa-opsi-b .isi { flex:1 1 auto; min-width:0; }
+  #spa-umpan .spa-arab { font-size:1.35em; }
 </style>
 </head>
 <body>
@@ -284,7 +290,7 @@ const PW = 34, PH = 90;                       // ukuran kotak tabrak Pak Aji
 const TARGET_STAGE = [5, 5, 6, 6, 7], NYAWA_AWAL = 5, NYAWA_MAX = 7, JUMLAH_BLOK = 10, STAGE_MAKS = 5;
 const NAMA_STAGE = ['Padang Hijau', 'Bukit Sore', 'Senja Berangin', 'Malam Bintang', 'Istana Juara'], TIER = ['Mudah', 'Sedang', 'Sulit', 'HOTS', 'HOTS+'];
 function targetStage() { return TARGET_STAGE[(S.stage || 1) - 1]; }
-const NAMA_MAPEL = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila' };
+const NAMA_MAPEL = { matematika: 'Matematika', bahasa_indonesia: 'Bahasa Indonesia', ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila', pai: 'Pendidikan Agama Islam', bahasa_inggris: 'Bahasa Inggris' };
 const PARAM = new URLSearchParams(location.search);
 const MAPEL = NAMA_MAPEL[PARAM.get('mapel')] ? PARAM.get('mapel') : 'matematika';
 const JENIS = MAPEL === 'matematika' ? 'angka' : 'pilihan';
@@ -865,15 +871,31 @@ function tabrakBlok(b) {
 
 // ================= ALUR SOAL =================
 function resetKunci() { K.kiri = K.kanan = K.lompat = K.lompatBaru = false; ['spa-p-kiri', 'spa-p-kanan', 'spa-p-lompat'].forEach(function (i) { $(i).classList.remove('tekan'); }); }
+
+const ARAB_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const ARAB_RUN = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u200c\u200d]+(?:[ \u00a0]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u200c\u200d]+)*/g;
+// isi teks ke elemen; potongan huruf Arab dibungkus agar tampil kanan-ke-kiri dengan huruf lebih besar
+function isiTeks(el, teks) {
+  el.textContent = ''; teks = String(teks == null ? '' : teks); el.removeAttribute('dir'); el.style.textAlign = '';
+  if (!ARAB_RE.test(teks)) { el.appendChild(document.createTextNode(teks)); return false; }
+  let akhir = 0, m; ARAB_RUN.lastIndex = 0;
+  while ((m = ARAB_RUN.exec(teks)) !== null) {
+    if (m.index > akhir) el.appendChild(document.createTextNode(teks.slice(akhir, m.index)));
+    const s = document.createElement('span'); s.className = 'spa-arab'; s.setAttribute('dir', 'rtl'); s.textContent = m[0]; el.appendChild(s); akhir = m.index + m[0].length;
+  }
+  if (akhir < teks.length) el.appendChild(document.createTextNode(teks.slice(akhir)));
+  if (!/[A-Za-z]/.test(teks)) { el.setAttribute('dir', 'rtl'); el.style.textAlign = 'right'; }
+  return true;
+}
 function bukaSoal(b) {
   const so = ambilSoal(); S.status = 'soal'; S.blok = b; S.soal = so; S.kunciJawab = false; S.ketik = ''; resetKunci(); P.reaksi = 'pikir'; P.reaksiT = 99; S.blokDibuka++; $('spa-toast').classList.remove('tampil');
   $('spa-no').textContent = 'Stage ' + S.stage + ' (' + TIER[S.stage - 1] + ')  ·  Blok ' + S.blokDibuka + '/' + JUMLAH_BLOK + '  ·  Beruntun: ' + S.streak;
-  const q = $('spa-tanya'); q.textContent = so.teks; const n = so.teks.length; q.style.fontSize = so.pilihan ? (n > 160 ? '0.9em' : n > 90 ? '1.05em' : '1.3em') : (n > 80 ? '1.15em' : n > 45 ? '1.4em' : '2.2em');
+  const q = $('spa-tanya'); isiTeks(q, so.teks); const n = so.teks.length; q.style.fontSize = so.pilihan ? (n > 160 ? '0.9em' : n > 90 ? '1.05em' : '1.3em') : (n > 80 ? '1.15em' : n > 45 ? '1.4em' : '2.2em');
   $('spa-umpan').textContent = ''; $('spa-umpan').className = '';
   const op = $('spa-opsi'); op.innerHTML = '';
   if (so.pilihan) {
     $('spa-angka').hidden = true; op.hidden = false;
-    so.opsi.forEach(function (t, i) { const bt = document.createElement('button'); bt.className = 'spa-opsi-b'; bt.dataset.o = i; bt.textContent = 'ABCD'[i] + '. ' + t; op.appendChild(bt); });
+    so.opsi.forEach(function (t, i) { const bt = document.createElement('button'); bt.className = 'spa-opsi-b'; bt.dataset.o = i; const lb = document.createElement('span'); lb.className = 'lbl'; lb.textContent = 'ABCD'[i] + '.'; const tx = document.createElement('span'); tx.className = 'isi'; isiTeks(tx, t); bt.appendChild(lb); bt.appendChild(tx); op.appendChild(bt); });
   } else { op.hidden = true; $('spa-angka').hidden = false; $('spa-layar').textContent = ''; }
   gambarKe($('spa-pot-soal'), 'pikir'); tampilLayar('spa-modal', true);
 }
@@ -894,7 +916,7 @@ function jawab(ok) {
     u.className = 'benar'; u.textContent = '✔ Benar! +' + poin + (S.streak >= 2 ? '  KOMBO x' + S.streak : '') + ' — bonus keluar!'; Suara.main('benar'); gambarKe($('spa-pot-soal'), 'jempol'); P.reaksi = 'jempol';
   } else {
     S.salah++; S.streak = 0; const jw = S.soal.pilihan ? 'ABCD'[S.soal.benar] + '. ' + S.soal.opsi[S.soal.benar] : String(S.soal.jawab);
-    u.className = 'salah'; u.textContent = '✖ Belum tepat. Jawaban: ' + jw + '. Bonus gagal!'; Suara.main('salah'); gambarKe($('spa-pot-soal'), 'kaget'); P.reaksi = 'kaget';
+    u.className = 'salah'; isiTeks(u, '✖ Belum tepat. Jawaban: ' + jw + '. Bonus gagal!'); Suara.main('salah'); gambarKe($('spa-pot-soal'), 'kaget'); P.reaksi = 'kaget';
   }
   perbaruiHud();
   setTimeout(function () {
@@ -1172,7 +1194,7 @@ async function init() {
   const kp = parseInt(PARAM.get('kelas'), 10), ts = prof.kelas && prof.kelas.tingkat ? parseInt(prof.kelas.tingkat, 10) : 0;
   S.kelas = S.admin ? (kp >= 1 && kp <= 6 ? kp : (ts || 3)) : ts;
   if (!S.kelas) { pesanSetup('Kelasmu belum diatur. Hubungi admin.'); $('spa-b-mulai').textContent = 'Mulai'; return; }
-  S.uid = uid; S.nama = bersihNama(prof.nama) || 'Siswa'; try { S.bukaMaks = S.admin ? STAGE_MAKS : klem(parseInt(localStorage.getItem('superaji_buka_' + uid + '_' + MAPEL), 10) || 1, 1, STAGE_MAKS); } catch (e) { S.bukaMaks = S.admin ? STAGE_MAKS : 1; } S.stagePilih = S.admin ? 1 : S.bukaMaks; S.stage = S.stagePilih; bangunPilihStage(); $('spa-i-kelas').textContent = 'Kelas ' + S.kelas; $('spa-i-nama').textContent = S.nama;
+  S.uid = uid; S.nama = bersihNama(prof.nama) || 'Siswa'; if (window.Pelacak) Pelacak.mulai(sb, { id: uid, role: prof.role, nama: String(prof.nama || '').trim(), tingkat: S.kelas }, 'super-pak-aji', MAPEL); try { S.bukaMaks = S.admin ? STAGE_MAKS : klem(parseInt(localStorage.getItem('superaji_buka_' + uid + '_' + MAPEL), 10) || 1, 1, STAGE_MAKS); } catch (e) { S.bukaMaks = S.admin ? STAGE_MAKS : 1; } S.stagePilih = S.admin ? 1 : S.bukaMaks; S.stage = S.stagePilih; bangunPilihStage(); $('spa-i-kelas').textContent = 'Kelas ' + S.kelas; $('spa-i-nama').textContent = S.nama;
   const ada = await muatPool();
   if (!ada) { pesanSetup('Belum ada cukup soal ' + NAMA_MAPEL[MAPEL] + ' untuk Kelas ' + S.kelas + '. Minta admin menambah soal.'); $('spa-b-mulai').textContent = 'Mulai'; return; }
   if (S.admin && S.cadangan) pesanSetup('Info admin: soal ' + NAMA_MAPEL[MAPEL] + ' Kelas ' + S.kelas + ' di tabel baru ' + S.nTabel + ', jadi game memakai soal cadangan. Tambahkan soal agar lebih beragam.', true);

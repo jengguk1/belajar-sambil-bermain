@@ -1,0 +1,35 @@
+SOAL PAI DAN BAHASA INGGRIS (KELAS 1-6) - PANDUAN PEMASANGAN
+=============================================================
+
+ISI PAKET
+  00_izinkan_mapel_baru.sql          jalankan SEKALI (membolehkan kode mapel baru di tabel soal)
+  01_soal_pai.sql                    240 soal PAI (68 di antaranya memakai teks Arab berharakat)
+  02_soal_bahasa_inggris.sql         233 soal Bahasa Inggris
+  Bank_Soal_PAI_dan_Bahasa_Inggris.xlsx   semua soal + kunci, untuk diperiksa guru
+  super-pak-aji.html, contra-pak-aji.html game yang sudah mendukung mapel baru + tampilan huruf Arab
+
+KODE MAPEL (pakai persis seperti ini di beranda / mapel.html / pengaturan)
+  PAI              ->  pai
+  Bahasa Inggris   ->  bahasa_inggris
+  (Jika di akun lain Bapak memakai kode berbeda, kabari saya; file SQL dibuat ulang dengan kode itu.)
+
+LANGKAH
+  1) Supabase > SQL Editor: jalankan 00_izinkan_mapel_baru.sql, lalu 01_soal_pai.sql, lalu 02_soal_bahasa_inggris.sql.
+     File 01 dan 02 aman dijalankan berulang: soal yang sudah ada tidak digandakan.
+  2) Cek jumlah:
+       select mapel, tingkat, count(*) from public.soal where mapel in ('pai','bahasa_inggris') group by 1,2 order by 1,2;
+  3) Unggah super-pak-aji.html dan contra-pak-aji.html ke GitHub (menimpa). Folder aset tidak berubah.
+  4) Setelah beranda/mapel.html mapel baru siap, tombol game otomatis meneruskan ?mapel=pai atau ?mapel=bahasa_inggris.
+
+KESULITAN
+  Kolom kategori diisi "Topik - Tingkat" (Mudah / Sedang / Sulit / HOTS). Game memakainya untuk
+  menaikkan tingkat soal dari Stage 1 (mudah) sampai Stage 5 (HOTS). Soal sudah disesuaikan per kelas.
+
+YANG PERLU DIPERIKSA GURU
+  Soal PAI berisi teks Arab, doa, dan kisah. Mohon dibaca oleh guru PAI sebelum dipasang.
+  Soal Bahasa Inggris sebaiknya dibaca guru Bahasa Inggris. Perbaikan cukup ditandai di lembar Excel.
+
+CATATAN
+  - Game lain (kuis, jutawan, race, perang, dll.) membaca tabel yang sama. Tampilan huruf Arab yang rapi
+    (kanan-ke-kiri) baru ada di Super Pak Aji dan Contra Pak Aji; game lain perlu penyesuaian kecil.
+  - Soal yang pertanyaannya sama persis di kelas yang sama dilewati oleh SQL (anti dobel).
