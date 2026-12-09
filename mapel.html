@@ -360,7 +360,7 @@ function pilihKelas(k, awal) {
         raceBtn.className = 'menu-item';
         raceBtn.style.marginTop = '12px';
         raceBtn.innerHTML = '<img class="ikon" src="ikon-game/race-berhitung.webp" alt="Race Berhitung" title="Race Berhitung" width="72" height="102" loading="lazy" decoding="async"><span class="txt"><b>Race Berhitung</b><span>Adu cepat jawab soal, 60 detik!</span></span><span class="arrow">&rarr;</span>';
-        raceBtn.onclick = () => window.location.href = 'race-berhitung.html';
+        raceBtn.onclick = () => window.location.href = 'race-berhitung.html?kelas=' + k;
         areaMain.appendChild(raceBtn);
       }
       raceBtn.style.display = 'flex';
@@ -463,7 +463,7 @@ function pilihKelas(k, awal) {
       tkaBtn.className = 'menu-item';
       tkaBtn.style.marginTop = '12px';
       tkaBtn.innerHTML = '<img class="ikon" src="ikon-game/tka-hero.webp" alt="TKA Hero SD 2027" title="TKA Hero SD 2027" width="72" height="102" loading="lazy" decoding="async"><span class="txt"><b>TKA Hero SD 2027</b><span>Petualangan 5 dunia, jawab soal lawan monster!</span></span><span class="arrow">&rarr;</span>';
-      tkaBtn.onclick = () => window.location.href = 'tka-hero.html?kelas=' + k;
+      tkaBtn.onclick = () => window.location.href = 'tka-hero.html?kelas=' + k + '&mapel=' + mapelAktif;
       areaMain.appendChild(tkaBtn);
     }
     tkaBtn.style.display = 'flex';

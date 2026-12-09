@@ -267,6 +267,10 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = (id) => document.getElementById(id);
 const PARAM = new URLSearchParams(location.search);
+// Mode per mapel: bila dibuka dari mapel IPAS, Pendidikan Pancasila, PABP (PAI), atau Bahasa Inggris, soal diambil dari bank soal mapel itu.
+const MAPEL = (PARAM.get('mapel') || '').toLowerCase();
+const NAMA_MAPEL = { ipas: 'IPAS', pendidikan_pancasila: 'Pendidikan Pancasila', pai: 'PABP (PAI)', bahasa_inggris: 'Bahasa Inggris' };
+const MODE_DB = !!NAMA_MAPEL[MAPEL];
 const H = 540, GROUND = 478, WORLD = 4700, BASE = 'aset-hero/';
 let W = 960;
 const cv = $('cv'), cx = cv.getContext('2d');
@@ -376,7 +380,7 @@ const Au = {
 // ===================== KEADAAN =====================
 const G = { mode: 'memuat', uid: null, admin: false, kelas: 3, grade: 3, nama: 'Siswa', hero: 'cowok', bank: [], prog: null, run: null, siap: false };
 function progBaru() { return { hero: 'cowok', stages: {}, koin: 0, xp: 0, gems: [], intro: false }; }
-function kunciProg() { return 'tka_hero_v1_' + G.uid + '_k' + G.grade; }
+function kunciProg() { return 'tka_hero_v1_' + G.uid + '_k' + G.grade + (MODE_DB ? '_' + MAPEL : ''); }
 function muatProg() { try { const p = JSON.parse(localStorage.getItem(kunciProg()) || 'null'); G.prog = p && p.stages ? Object.assign(progBaru(), p) : progBaru(); } catch (e) { G.prog = progBaru(); } G.hero = G.prog.hero === 'cewek' ? 'cewek' : 'cowok'; }
 function simpanProg() { try { G.prog.hero = G.hero; localStorage.setItem(kunciProg(), JSON.stringify(G.prog)); } catch (e) {} }
 function levelDariXp(xp) { return Math.floor(Math.sqrt(xp / 60)) + 1; }
@@ -396,7 +400,7 @@ function renderMenu() {
   document.querySelectorAll('.kartu-hero').forEach((b) => { b.onclick = () => { G.hero = b.dataset.h; Au.sfx('klik'); simpanProg(); renderMenu(); }; });
   const lanjut = [1, 2, 3, 4, 5].find((i) => terbuka(i) && !(p.stages[i] && p.stages[i].selesai)); G.lanjut = lanjut || 1;
   $('m-main').textContent = jumlahSelesai() === 0 ? '▶ Mulai Petualangan' : (lanjut ? '▶ Lanjut: ' + STAGES[lanjut - 1].nama : '▶ Main Lagi');
-  $('m-info').textContent = ({ 1: 'Soal Kelas 1: latihan dasar, tiga pilihan jawaban.', 2: 'Soal Kelas 2: latihan dasar, tiga pilihan jawaban.', 3: 'Soal Kelas 3: latihan umum, tiga pilihan jawaban.', 4: 'Soal Kelas 4: latihan umum, empat pilihan jawaban.', 5: 'Soal Kelas 5: latihan menuju TKA, empat pilihan jawaban.', 6: 'Soal Kelas 6: latihan gaya TKA SD (Matematika dan Bahasa Indonesia), empat pilihan jawaban.' })[G.grade];
+  $('m-info').textContent = MODE_DB ? ('Soal ' + NAMA_MAPEL[MAPEL] + ' Kelas ' + G.kelas + ' dari bank soal sekolah, empat pilihan jawaban.') : ({ 1: 'Soal Kelas 1: latihan dasar, tiga pilihan jawaban.', 2: 'Soal Kelas 2: latihan dasar, tiga pilihan jawaban.', 3: 'Soal Kelas 3: latihan umum, tiga pilihan jawaban.', 4: 'Soal Kelas 4: latihan umum, empat pilihan jawaban.', 5: 'Soal Kelas 5: latihan menuju TKA, empat pilihan jawaban.', 6: 'Soal Kelas 6: latihan gaya TKA SD (Matematika dan Bahasa Indonesia), empat pilihan jawaban.' })[G.grade];
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function bintangTeks(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
@@ -590,7 +594,7 @@ function selesaiStage() {
 }
 function selesaiKeLayar(n) { $('ov-hasil').hidden = true; $('ov-jeda').hidden = true; G.run = G.run ? Object.assign(G.run, { jalan: false }) : null; tampil(n); }
 async function simpanSkor() {
-  try { await sb.from('skor_game').insert({ id_siswa: G.uid, nama: G.nama, mapel: 'tka-hero', tingkat: G.kelas, game: 'tka-hero', nilai: totalTerbaik(), waktu_detik: null, langkah: jumlahSelesai() }); }
+  try { await sb.from('skor_game').insert({ id_siswa: G.uid, nama: G.nama, mapel: MODE_DB ? MAPEL : 'tka-hero', tingkat: G.kelas, game: 'tka-hero', nilai: totalTerbaik(), waktu_detik: null, langkah: jumlahSelesai() }); }
   catch (e) { console.warn('Gagal menyimpan skor TKA Hero:', e); }
 }
 $('j-lanjut').onclick = () => jeda(false); $('j-ulang').onclick = () => { $('ov-jeda').hidden = true; mulaiStage(G.run.st.id); }; $('j-peta').onclick = () => selesaiKeLayar('peta');
@@ -647,6 +651,28 @@ $('m-main').onclick = () => { Au.init(); mulaiStage(G.lanjut || 1); }; $('m-peta
 $('p-kembali').onclick = () => tampil('menu'); $('k-kembali').onclick = () => tampil('menu');
 document.addEventListener('pointerdown', () => Au.init(), { once: true });
 function laguStage(jenis) { const id = G.run ? G.run.st.id : 1; Au.main(jenis === 'jelajah' ? 's' + id : (jenis === 'boss' && id === 5 ? 'boss5' : jenis)); }
+async function muatBankMapel() {
+  try {
+    const { data, error } = await sb.from('soal').select('pertanyaan,pilihan_a,pilihan_b,pilihan_c,pilihan_d,jawaban_benar').eq('mapel', MAPEL).eq('tingkat', G.kelas).limit(500);
+    if (error || !data) return null;
+    const item = [];
+    data.forEach(function (x, i) {
+      const o = [x.pilihan_a, x.pilihan_b, x.pilihan_c, x.pilihan_d].map(function (v) { return v == null ? '' : String(v); });
+      const k = 'ABCD'.indexOf(String(x.jawaban_benar || '').trim().toUpperCase());
+      if (k < 0 || o.some(function (v) { return !v; }) || new Set(o).size !== 4) return;
+      item.push({ question_id: MAPEL + '-' + G.kelas + '-' + i, subject: NAMA_MAPEL[MAPEL], topic: NAMA_MAPEL[MAPEL], grade: G.kelas, difficulty: 'sedang', question: String(x.pertanyaan), options: o, correct_index: k, explanation: 'Jawaban yang benar: ' + o[k] + '.', points: 15, time_limit: 60, active: true, skor: String(x.pertanyaan).length + Math.max.apply(null, o.map(function (v) { return v.length; })) });
+    });
+    if (item.length < 20) return null;
+    item.sort(function (a, b) { return a.skor - b.skor; }); const t = Math.floor(item.length / 3);
+    item.forEach(function (q, i) { q.difficulty = i < t ? 'mudah' : (i < 2 * t ? 'sedang' : 'sulit'); q.points = ({ mudah: 10, sedang: 15, sulit: 20 })[q.difficulty]; });
+    return item;
+  } catch (e) { return null; }
+}
+function terapkanTemaMapel() {
+  const nm = ['Hutan Ilmu', 'Perpustakaan Misteri', 'Gua Pengetahuan', 'Kuil Hikmah', 'Kastil Raja Kegelapan'];
+  STAGES.forEach(function (st, i) { st.nama = nm[i]; });
+  SUB[G.grade] = nm.map(function () { return NAMA_MAPEL[MAPEL] + ' · Kelas ' + G.kelas; });
+}
 function pesanFatal(t) { $('mem-isi').hidden = false; $('mem-teks').textContent = t; document.querySelector('#mem-bar').hidden = true; const b = document.createElement('button'); b.className = 'btn-emas'; b.textContent = 'Kembali'; b.onclick = () => { window.location.href = 'mapel.html'; }; $('mem-isi').appendChild(b); }
 
 // ===================== INISIALISASI =====================
@@ -662,8 +688,15 @@ async function init() {
   G.kelas = G.admin ? (kp >= 1 && kp <= 6 ? kp : (ts || 3)) : ts; if (!G.kelas) { pesanFatal('Kelasmu belum diatur. Hubungi admin.'); return; }
   G.grade = G.kelas; G.nama = String(prof.nama || 'Siswa').replace(/[<>]/g, '').slice(0, 40) || 'Siswa';
   muatProg();
-  try { const r = await fetch(BASE + 'bank-k' + G.grade + '.json'); if (!r.ok) throw new Error('HTTP ' + r.status); G.bank = await r.json(); }
-  catch (e) { pesanFatal('Gagal memuat bank soal. Periksa koneksi lalu coba lagi.'); return; }
+  try { if (window.Pelacak && Pelacak.mulai) Pelacak.mulai(sb, { id: uid, role: G.admin ? 'admin' : prof.role, nama: G.nama, tingkat: G.kelas }, 'tka-hero', MAPEL || 'tka-hero'); } catch (e) {}
+  if (MODE_DB) {
+    G.bank = await muatBankMapel();
+    if (!G.bank) { pesanFatal('Belum ada cukup soal ' + NAMA_MAPEL[MAPEL] + ' untuk Kelas ' + G.kelas + '.'); return; }
+    terapkanTemaMapel();
+  } else {
+    try { const r = await fetch(BASE + 'bank-k' + G.grade + '.json'); if (!r.ok) throw new Error('HTTP ' + r.status); G.bank = await r.json(); }
+    catch (e) { pesanFatal('Gagal memuat bank soal. Periksa koneksi lalu coba lagi.'); return; }
+  }
   await muatDaftar(['cowok-diam', 'cewek-diam', 'koin', 'gem1', 'gem2', 'gem3', 'gem4', 'gem5', 'bg1', 'bg2', 'bg3', 'bg4', 'bg5'].slice(0, 8), 'Menyiapkan menu...');
   G.siap = true; fit(); tampil('menu');
   const st = parseInt(PARAM.get('stage'), 10); if (G.admin && st >= 1 && st <= 5) mulaiStage(st);
@@ -672,6 +705,7 @@ window.__hero = { G, KEY, STAGES, mulaiStage, pilihOpsi, aksiSerang, aksiBuka, s
 init();
 </script>
 <script>mulaiAplikasi();</script>
+<script src="pelacak.js"></script>
 <script src="akses.js"></script>
 </body>
 </html>

@@ -279,6 +279,8 @@ async function init() {
       return;
     }
     tingkatSaya = (p.kelas ? p.kelas.tingkat : null) || 3;
+    const kelasParam = parseInt(new URLSearchParams(location.search).get('kelas'), 10);
+    if ((p.role === 'admin' || p.jenis === 'guru_mapel') && kelasParam >= 1 && kelasParam <= 6) tingkatSaya = kelasParam;
     namaSaya = p.nama || 'Siswa';
   } catch (e) {
     tampilkanPesan('Gagal memuat profil: ' + (e.message || e));
