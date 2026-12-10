@@ -90,6 +90,7 @@
 #kOps{display:none;grid-template-columns:1fr 1fr;gap:10px;width:840px}.paaO{padding:12px 14px;border-radius:14px;border:3px solid #7A5A12;background:#ffd860;color:#0B2A4A;font:800 19px "Trebuchet MS",sans-serif;cursor:pointer;text-align:left}#kSoal{max-width:860px}
 #sahIsi{display:grid;grid-template-columns:repeat(4,160px);gap:10px}.paaS{padding:8px 6px;border-radius:14px;border:3px solid transparent;background:rgba(255,255,255,.14);color:#fff;font:600 14px "Trebuchet MS",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.paaS.pilih{border-color:#F5C542;background:rgba(245,197,66,.25)}.paaO:disabled{cursor:default}
 .paaO,#kSoal,#kInfo{font-family:"Trebuchet MS","Noto Naskh Arabic","Traditional Arabic","Segoe UI",sans-serif;line-height:1.45}
+#hStat{max-width:520px}
 @media (orientation:portrait) and (max-width:700px){#paaPutar{display:flex}}</style>
 </head>
 <body>
@@ -98,14 +99,14 @@
 <canvas id="paaC" width="960" height="540"></canvas>
 <div id="paaCtl"><button id="cKiri">◀</button><button id="cKanan">▶</button><button id="cLompat">⬆</button><button id="cJeda">⏸</button></div>
 <div class="paaP" id="paaPesan"><h2 id="paaPesanT"></h2><button class="paaB" id="paaPesanB" onclick="location.href='index.html'">Kembali</button></div>
-<div class="paaP" id="paaMenu"><h1>PAK AJI ADVENTURE</h1><p id="mSapa"></p><button class="paaB" id="bMain">▶ BERMAIN</button><button class="paaB" id="bPanduan">📖 PANDUAN</button><button class="paaB" id="bSah">🐾 SAHABAT</button><button class="paaB" id="bSet">⚙️ PENGATURAN</button><button class="paaB" id="bKeluar">🏠 KELUAR</button></div>
+<div class="paaP" id="paaMenu"><img id="mKarA" alt="" style="position:absolute;left:46px;bottom:6px;height:400px;pointer-events:none"><h1>PAK AJI ADVENTURE</h1><p id="mSapa"></p><button class="paaB" id="bMain">▶ BERMAIN</button><button class="paaB" id="bPanduan">📖 PANDUAN</button><button class="paaB" id="bSah">🐾 SAHABAT</button><button class="paaB" id="bSet">⚙️ PENGATURAN</button><button class="paaB" id="bKeluar">🏠 KELUAR</button></div>
 <div class="paaP" id="paaPeta"><h2 id="pJudul">🗺️ Peta Petualangan</h2><div id="petaIsi" style="display:flex;flex-direction:column;gap:8px"></div><button class="paaB paaKembali" style="min-width:200px">Kembali</button></div>
 <div class="paaP" id="paaPanduan"><h2>Panduan</h2><p>Gerakkan Pak Aji ke kanan sambil mengumpulkan koin. Lompati jurang, injak atau hindari landak. Berhenti di setiap tanda ❓ untuk menjawab soal Matematika. Di ujung hutan, kalahkan Penjaga Hutan dengan menjawab 3 soal tantangan.</p><p>HP: tombol ◀ ▶ ⬆ dan ⏸. Komputer: panah kiri/kanan, Spasi lompat, Esc jeda.</p><button class="paaB paaKembali" style="min-width:200px">Kembali</button></div>
 <div class="paaP" id="paaSet"><h2>Pengaturan</h2><button class="paaB" id="sMusik"></button><button class="paaB" id="sEfek"></button><button class="paaB paaKembali" style="min-width:200px">Kembali</button></div>
-<div class="paaP" id="paaKuis"><h2 id="kJudul"></h2><div id="kSoal"></div><div id="kOps"></div><button class="paaK" id="kHint" style="display:none;width:190px;height:40px;font-size:17px">💡 Petunjuk</button><div id="kJwb"></div><div id="kInfo"></div><div id="kPad"></div></div>
+<div class="paaP" id="paaKuis"><img id="kChar" alt="" style="position:absolute;left:8px;top:6px;height:122px;pointer-events:none"><h2 id="kJudul"></h2><div id="kSoal"></div><div id="kOps"></div><button class="paaK" id="kHint" style="display:none;width:190px;height:40px;font-size:17px">💡 Petunjuk</button><div id="kJwb"></div><div id="kInfo"></div><div id="kPad"></div></div>
 <div class="paaP" id="paaSah"><h2>🐾 Sahabat</h2><p id="sahInfo"></p><div id="sahIsi"></div><button class="paaB paaKembali" style="min-width:200px">Kembali</button></div>
 <div class="paaP" id="paaJeda"><h2>⏸ Jeda</h2><button class="paaB" id="jLanjut">Lanjut</button><button class="paaB" id="jPeta">Ke Peta</button></div>
-<div class="paaP" id="paaHasil"><h1 id="hJudul">Stage Selesai! 🎉</h1><h2 id="hBintang"></h2><p id="hStat"></p><button class="paaB" id="hNext">Stage Berikutnya ▶</button><button class="paaB" id="hUlang">Main Lagi</button><button class="paaB" id="hPeta">Ke Peta</button><button class="paaB" id="hSelesai">Selesai</button></div>
+<div class="paaP" id="paaHasil"><img id="hChar" alt="" style="position:absolute;left:34px;bottom:8px;height:300px;pointer-events:none"><h1 id="hJudul">Stage Selesai! 🎉</h1><h2 id="hBintang"></h2><p id="hStat"></p><button class="paaB" id="hNext">Stage Berikutnya ▶</button><button class="paaB" id="hUlang">Main Lagi</button><button class="paaB" id="hPeta">Ke Peta</button><button class="paaB" id="hSelesai">Selesai</button></div>
 </div>
 <script type="text/plain" id="kode-app">
 const SUPABASE_URL = "https://dyxmilgvaymkbzgjtvln.supabase.co";
@@ -205,16 +206,20 @@ function buatSoal(slot) {
 const STG = [
   { n: 'Hutan Air Terjun', m: 'matematika', sky: ['#8fd3f4', '#d9f2d0'], gt: '#4caf50', gb: '#7a5230', bg: 'bg', dk: 'pohon', ps: 'ps', hz: 'hog', hw: 50, bos: 'kura', bn: 'Penjaga Hutan' },
   { n: 'Gurun Pasir Misterius', m: 'bahasa_indonesia', sky: ['#ffd98a', '#fff1c9'], gt: '#e8c26a', gb: '#c9964a', bg: 'gbg', dk: 'kaktus', ps: 'gps', hz: 'sko', hw: 56, bos: 'unta', bn: 'Penjaga Kuil Gurun' },
-  { n: 'Pegunungan Es', m: 'ipas', sky: ['#bfe6ff', '#f2fbff'], gt: '#ffffff', gb: '#9fc8e8', dk: 'es', hz: '🐧', hw: 44, bos: '⛄', bn: 'Raksasa Salju' },
-  { n: 'Kota Kuno', m: 'pendidikan_pancasila', sky: ['#f6b26b', '#fde2b6'], gt: '#b9aa98', gb: '#7d6b5a', dk: 'kota', hz: '🐍', hw: 44, bos: '🗿', bn: 'Penjaga Gerbang Kerajaan' },
-  { n: 'Benteng Rahasia', m: 'campuran', sky: ['#2b3a55', '#51617f'], gt: '#78909c', gb: '#37474f', dk: 'benteng', hz: 'drone', hw: 60, bos: 'raja', bn: 'Raja Kegelapan' }
+  { n: 'Pegunungan Es', m: 'ipas', sky: ['#bfe6ff', '#f2fbff'], gt: '#ffffff', gb: '#9fc8e8', dk: 'es', dkl: ['pinus', 'ice5', 'pinus'], bg: 'bgEs', full: 1, ps: 'ice1', blok: 'blokes', aset: ['bgEs', 'ice1', 'ice5', 'pinus', 'blokes'], hz: '🐧', hw: 44, bos: '⛄', bn: 'Raksasa Salju' },
+  { n: 'Kota Kuno', m: 'pendidikan_pancasila', sky: ['#f6b26b', '#fde2b6'], gt: '#b9aa98', gb: '#7d6b5a', dk: 'kota', dkl: ['kk15', 'kk5', 'kk10', 'kk12', 'kk13'], bg: 'bgKota', full: 1, ps: 'kk2', blok: 'blokbata', aset: ['bgKota', 'kk2', 'kk5', 'kk10', 'kk12', 'kk13', 'kk15', 'patung', 'ular', 'blokbata'], hz: 'ular', hw: 56, bos: 'patung', bn: 'Penjaga Gerbang Kerajaan' },
+  { n: 'Benteng Rahasia', m: 'campuran', sky: ['#2b3a55', '#51617f'], gt: '#78909c', gb: '#37474f', dk: 'benteng', bg: 'bgBen', full: 1, aset: ['bgBen'], hz: 'drone', hw: 60, bos: 'raja', bn: 'Raja Kegelapan' }
 ];
+const PS = 124 / 220;
+const FILE = { bgEs: 'bg-es', bgKota: 'bg-kota', bgBen: 'bg-benteng', ice1: 'ice-1', ice5: 'ice-5', pinus: 'pinus', blokes: 'balok-es', blokbata: 'balok-bata', kk2: 'kota-2', kk5: 'kota-5', kk10: 'kota-10', kk12: 'kota-12', kk13: 'kota-13', kk15: 'kota-15', patung: 'kota-patung', ular: 'ular' };
 const EXTRA = [[1200, 1100, 1500], [2600, 2400, 2850], [3550, 3400, 3850], [4650, 4500, 5000]];
 ['Injak landak atau lompati jurang!', 'Awas badai pasir mendorongmu mundur!', 'Awas lantai es licin, rem pelan-pelan!', 'Awas batu jatuh! Lihat bayangannya.', 'Lompati laser saat sedang padam!'].forEach((t, i) => { STG[i].tip = t; });
 let S = STG[0];
 function info(t, tombol) { $('paaPesanT').textContent = t; $('paaPesanB').style.display = tombol ? 'inline-block' : 'none'; tampil('paaPesan'); }
 async function mulaiStage(n) {
-  S = STG[n - 1]; const perlu = MAP === 'matematika' ? [] : [MAP];
+  S = STG[n - 1];
+  const baru = (S.aset || []).filter(k => !IMG[k]); if (baru.length) { info('Memuat gambar...', false); await Promise.all(baru.map(async k => { const i = await muatSatu(FILE[k]); if (i) IMG[k] = i; })); }
+  const perlu = MAP === 'matematika' ? [] : [MAP];
   if (perlu.length) {
     info('Memuat soal...', false);
     for (const m of perlu) if (!(await muatPool(m))) { info('Soal ' + MAPEL_NAMA[m] + ' untuk kelasmu belum cukup. Hubungi guru.', false); setTimeout(bukaPeta, 3000); return; }
@@ -233,7 +238,7 @@ function sah(k) { return DATA.sahabat === k; }
 function laserOn(i) { return ((G.t + i * .7) % 2.6) < 1.5; }
 function update(dt) {
   if (!G || G.mode !== 'main') return;
-  G.t += dt; if (G.inv > 0) G.inv -= dt; if (G.shake > 0) G.shake -= dt; if (G.tip > 0) G.tip -= dt;
+  G.t += dt; if (G.mendarat > 0) G.mendarat -= dt; if (G.inv > 0) G.inv -= dt; if (G.shake > 0) G.shake -= dt; if (G.tip > 0) G.tip -= dt;
   const dir = (K.kanan ? 1 : 0) - (K.kiri ? 1 : 0); if (dir) G.face = dir;
   const tv = dir * (sah('rusa') ? 340 : 280); if (G.stage === 3) G.vx += (tv - G.vx) * Math.min(1, 2.2 * dt); else G.vx = tv;
   const lp = K.lompat || K.buf, tekan = K.buf; K.buf = false;
@@ -241,7 +246,7 @@ function update(dt) {
   else if (tekan && !G.ground && sah('burung') && !G.dj) { G.vy = -680; G.dj = 1; bunyi('lompat'); }
   let dorong = 0; G.badai = false; if (G.stage === 2 && (G.t % 14) > 10.5) { G.badai = true; dorong = -70; }
   const atas = G.y + PH; G.vy += 1800 * dt; G.x = Math.max(0, Math.min(WW - PW, G.x + (G.vx + dorong) * dt)); G.y += G.vy * dt; G.ground = false;
-  if (G.vy >= 0) for (const f of LANTAI) if (G.x + PW > f[0] && G.x < f[1] && atas <= f[2] + 10 && G.y + PH >= f[2]) { G.y = f[2] - PH; G.vy = 0; G.ground = true; break; }
+  if (G.vy >= 0) for (const f of LANTAI) if (G.x + PW > f[0] && G.x < f[1] && atas <= f[2] + 10 && G.y + PH >= f[2]) { G.y = f[2] - PH; if (G.vy > 350) G.mendarat = .14; G.vy = 0; G.ground = true; break; }
   if (G.y > VH + 120) { G.hati--; if (G.hati <= 0) G.hati = G.hmax; bunyi('salah'); kembali(); }
   const rm = sah('tupai') ? 110 : 30, rv = sah('tupai') ? 90 : 50;
   COINS.forEach((c, i) => { if (!G.ambil[i] && Math.abs(c.x - (G.x + PW / 2)) < rm && Math.abs(c.y - (G.y + PH / 2)) < rv) { G.ambil[i] = 1; G.koin++; G.skor += sah('unta') ? 10 : 5; bunyi('koin'); } });
@@ -264,13 +269,16 @@ function spr(k, x, yb, w) {
 function pino(x, h) { cx.fillStyle = '#2e7d6b'; cx.beginPath(); cx.moveTo(x, GY - h); cx.lineTo(x + 45, GY); cx.lineTo(x - 45, GY); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(x, GY - h); cx.lineTo(x + 16, GY - h + 38); cx.lineTo(x - 16, GY - h + 38); cx.fill(); }
 function bingkai(a, fps) { return a && a.length ? a[Math.floor(G.t * fps) % a.length] : null; }
 function pilihPak() {
+  if (G.mode === 'selesai' && ANIM.menang && ANIM.menang[0]) return ANIM.menang[0];
   if (G.inv > 1 && ANIM.kena && ANIM.kena[0]) return ANIM.kena[0];
+  if (G.mendarat > 0 && G.ground && ANIM.mendarat && ANIM.mendarat[0]) return ANIM.mendarat[0];
   if (!G.ground) return (G.vy < 0 ? (ANIM.naik && ANIM.naik[0]) : (ANIM.turun && ANIM.turun[0])) || IMG.lompat;
-  if (Math.abs(G.vx) > 20 && ANIM.lari && ANIM.lari.length) return bingkai(ANIM.lari, 10);
+  if (Math.abs(G.vx) > 20 && ANIM.lari && ANIM.lari.length) return bingkai(ANIM.lari, 9);
   if (K.kiri || K.kanan) return IMG.lari;
   return bingkai(ANIM.idle, 2) || IMG.idle;
 }
 function deko(c) {
+  if (S.dkl) { let i = 0; for (let x = 120; x < WW; x += 560, i++) { const kk = S.dkl[i % S.dkl.length], im = IMG[kk]; if (!im) continue; const w = kk === 'pinus' ? 150 : 250, h = w * im.height / im.width; cx.drawImage(im, x - c, GY - h + 10, w, h); } return; }
   if (S.dk === 'pohon' || S.dk === 'kaktus') { const im = IMG[S.dk]; if (im) { const w = S.dk === 'pohon' ? 260 : 200, h = w * im.height / im.width; for (let x = 150; x < WW; x += 700) cx.drawImage(im, x - c, GY - h + 8, w, h); } }
   else if (S.dk === 'es') { cx.fillStyle = '#cfe8f7'; for (let x = -100; x < WW; x += 420) { const X = x - c * .3; cx.beginPath(); cx.moveTo(X, GY); cx.lineTo(X + 210, GY - 260); cx.lineTo(X + 420, GY); cx.fill(); } for (let x = 100; x < WW; x += 240) pino(x - c, 120 + (x % 3) * 20); }
   else if (S.dk === 'kota') { cx.fillStyle = 'rgba(110,80,50,.45)'; for (let x = 100; x < WW; x += 420) { const X = x - c; cx.fillRect(X, GY - 210, 130, 210); for (let i = 0; i < 3; i++) cx.fillRect(X + i * 50, GY - 235, 30, 25); } }
@@ -281,11 +289,14 @@ function gambar() {
   if (!G) return;
   G.cam = Math.max(0, Math.min(WW - VW, G.x - 300)); const c = G.cam;
   if (G.stage === 1 && IMG.surya) cx.drawImage(IMG.surya, 690, 58, 76, 77);
-  const bi = S.bg && IMG[S.bg]; if (bi) { const bw = 868, bh = S.bg === 'bg' ? 360 : bw * bi.height / bi.width, by = S.bg === 'bg' ? 90 : GY - bh + 6; for (let x = -((c * .3) % bw); x < VW; x += bw) cx.drawImage(bi, x, by, bw, bh); }
+  const bi = S.bg && IMG[S.bg];
+  if (bi && S.full) { const bw = 960, off = c * .25; for (let x = -(off % bw), t = Math.floor(off / bw); x < VW; x += bw, t++) { cx.save(); if (t % 2) { cx.translate(x + bw, 0); cx.scale(-1, 1); cx.drawImage(bi, 0, 0, bw, VH); } else cx.drawImage(bi, x, 0, bw, VH); cx.restore(); } }
+  else if (bi) { const bw = 868, bh = S.bg === 'bg' ? 360 : bw * bi.height / bi.width, by = S.bg === 'bg' ? 90 : GY - bh + 6; for (let x = -((c * .3) % bw); x < VW; x += bw) cx.drawImage(bi, x, by, bw, bh); }
   deko(c);
   SEG.forEach(q => { cx.fillStyle = S.gb; cx.fillRect(q[0] - c, GY, q[1] - q[0], VH - GY); cx.fillStyle = S.gt; cx.fillRect(q[0] - c, GY, q[1] - q[0], 14); cx.fillStyle = '#ffffff55'; cx.fillRect(q[0] - c, GY, q[1] - q[0], 5); });
+  if (S.blok && IMG[S.blok]) { const bk = IMG[S.blok], bw = 56, bh = bw * bk.height / bk.width; SEG.forEach(q => { for (let x = q[0]; x < q[1]; x += bw) { const X = x - c; if (X > -bw && X < VW) cx.drawImage(bk, X, GY - 5, Math.min(bw, q[1] - x + 1), bh); } }); }
   const pi = IMG[S.ps]; PLT.forEach(p => { if (pi) cx.drawImage(pi, p[0] - c, p[1], p[2], p[2] * pi.height / pi.width); else { cx.fillStyle = S.gb; cx.fillRect(p[0] - c, p[1] + 10, p[2], 24); cx.fillStyle = S.gt; cx.fillRect(p[0] - c, p[1] + 10, p[2], 8); } });
-  COINS.forEach((k, i) => { if (G.ambil[i]) return; const w = Math.abs(Math.cos(G.t * 4 + i)) * 9 + 3; cx.fillStyle = '#f5c542'; cx.strokeStyle = '#b8860b'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(k.x - c, k.y, w, 11, 0, 0, 7); cx.fill(); cx.stroke(); });
+  COINS.forEach((k, i) => { if (G.ambil[i]) return; if (IMG.koin) { const sw = (Math.abs(Math.cos(G.t * 4 + i)) * .75 + .25) * 26; cx.drawImage(IMG.koin, k.x - c - sw / 2, k.y - 15, sw, 30); return; } const w = Math.abs(Math.cos(G.t * 4 + i)) * 9 + 3; cx.fillStyle = '#f5c542'; cx.strokeStyle = '#b8860b'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(k.x - c, k.y, w, 11, 0, 0, 7); cx.fill(); cx.stroke(); });
   POS.forEach((p, i) => { const bx = p + 40 - c, by = GY - 135 + (G.pos[i] ? 0 : Math.sin(G.t * 3 + i) * 3);
     if (IMG.kotak) { cx.globalAlpha = G.pos[i] ? .55 : 1; cx.drawImage(IMG.kotak, bx - 4, by - 4, 64, 60); cx.globalAlpha = 1; if (G.pos[i]) { cx.fillStyle = '#2e7d32'; cx.font = '800 40px Trebuchet MS'; cx.textAlign = 'center'; cx.fillText('✓', bx + 28, by + 40); } }
     else { cx.fillStyle = G.pos[i] ? '#7ed957' : '#f5c542'; cx.strokeStyle = '#7A5A12'; cx.lineWidth = 4; cx.fillRect(bx, by, 56, 56); cx.strokeRect(bx, by, 56, 56); cx.fillStyle = '#7A5A12'; cx.font = '800 38px Trebuchet MS'; cx.textAlign = 'center'; cx.fillText(G.pos[i] ? '✓' : '?', bx + 28, by + 44); } });
@@ -293,10 +304,10 @@ function gambar() {
   if (G.stage === 4) G.rocks.forEach(r => { if (r.w < .9) { cx.fillStyle = '#0004'; cx.beginPath(); cx.ellipse(r.x - c, GY + 4, 26 * (.4 + r.w), 8, 0, 0, 7); cx.fill(); } else spr('🪨', r.x - c - 22, r.y + 22, 44); });
   G.hog.forEach(h => { if (h.hidup) { cx.save(); cx.translate(h.x - c + 25, 0); cx.scale(h.d, 1); spr(S.hz, -25, GY, S.hw); cx.restore(); } });
   const sh = G.shake > 0 ? Math.sin(G.t * 60) * 6 : 0; spr(S.bos, 5050 - c + sh, GY, 220);
-  if (G.fase) { cx.fillStyle = '#0008'; cx.fillRect(5050 - c, GY - 300, 220, 14); cx.fillStyle = '#e53935'; cx.fillRect(5052 - c, GY - 298, 216 * G.bossHp / 3, 10); }
+  if (G.fase) { const bi2 = IMG[S.bos], yb = Math.max(60, GY - Math.max(bi2 ? 220 * bi2.height / bi2.width : 150, 150) - 18); cx.fillStyle = '#0008'; cx.fillRect(5050 - c, yb, 220, 14); cx.fillStyle = '#e53935'; cx.fillRect(5052 - c, yb + 2, 216 * G.bossHp / 3, 10); }
   const im = pilihPak();
   if (!im && (G.inv <= 0 || Math.floor(G.t * 12) % 2)) { const px = G.x + PW / 2 - c; cx.fillStyle = '#111'; cx.fillRect(px - 15, G.y + 30, 30, 50); cx.fillStyle = '#f2c9a0'; cx.beginPath(); cx.arc(px, G.y + 20, 16, 0, 7); cx.fill(); cx.fillStyle = '#d32f2f'; cx.fillRect(px - 17, G.y + 4, 34, 9); }
-  if (im && (G.inv <= 0 || Math.floor(G.t * 12) % 2)) { const h = 112, w = h * im.width / im.height; cx.save(); cx.translate(G.x + PW / 2 - c, G.y + PH); cx.scale(G.face, 1); cx.drawImage(im, -w / 2, -h, w, h); cx.restore(); }
+  if (im && (G.inv <= 0 || Math.floor(G.t * 12) % 2)) { const h = im.ani ? im.height * PS : 112, w = im.ani ? im.width * PS : h * im.width / im.height, bob = (G.ground && Math.abs(G.vx) > 20) ? Math.abs(Math.sin(G.t * 16)) * 3 : 0; cx.save(); cx.translate(G.x + PW / 2 - c, G.y + PH - bob); cx.scale(G.face, 1); cx.drawImage(im, -w / 2, -h, w, h); cx.restore(); }
   if (DATA.sahabat && IMG[DATA.sahabat]) spr(DATA.sahabat, G.x + PW / 2 - c - G.face * 58 - 23, G.y + PH - (G.ground ? Math.abs(Math.sin(G.t * 8)) * 4 : 0), 46);
   if (G.badai) { cx.fillStyle = 'rgba(214,170,90,.45)'; cx.fillRect(0, 46, VW, VH); for (let i = 0; i < 40; i++) { cx.fillStyle = 'rgba(255,235,190,.75)'; cx.fillRect(VW - ((i * 97 + G.t * 900) % VW), 60 + (i * 53) % 420, 38, 3); } }
   if (G.tip > 0 && S.tip) { cx.fillStyle = '#000a'; cx.fillRect(VW / 2 - 250, 90, 500, 34); cx.fillStyle = '#fff'; cx.font = '800 17px Trebuchet MS'; cx.textAlign = 'center'; cx.fillText(S.tip, VW / 2, 113); }
@@ -327,10 +338,12 @@ function jenisPos() {
   return t === 'p' && MAP === 'matematika' ? 'a' : t;
 }
 function bukaKuis(jenis, i) { G.mode = 'kuis'; G.jenis = jenis; G.idx = i; G.coba = 0; G.kunci = false; K.kiri = K.kanan = K.lompat = false; soalBaru(); tampil('paaKuis'); }
+function kEkspresi(n) { const e = $('kChar'); if (e) e.src = BASE + n + '.webp'; }
+function bintangGambar(el, n, tambah) { el.textContent = ''; for (let i = 0; i < 3; i++) { const im = document.createElement('img'); im.src = BASE + 'bintang.webp'; im.alt = ''; im.style.cssText = 'height:46px;margin:0 4px;' + (i < n ? '' : 'filter:grayscale(1);opacity:.3'); el.appendChild(im); } if (tambah) { const t = document.createElement('span'); t.textContent = '  ' + tambah; t.style.fontSize = '20px'; el.appendChild(t); } }
 function soalBaru() {
   const slot = G.jenis === 'pos' ? G.idx : 5 + (3 - G.bossHp), tp = jenisPos(); let q;
   if (tp === 'psg') q = buatKartu(); else if (tp === 'urut') q = buatUrut(slot); else { q = buatSoal(slot); if (tp === 'bs') q = jadiBS(q); }
-  G.soal = q; G.ketik = ''; G.kunci = false; G.uPos = 0; G.buka = []; G.cocok = 0; G.kk = G.jenis + G.idx + G.bossHp;
+  G.soal = q; kEkspresi('ek-pikir'); G.ketik = ''; G.kunci = false; G.uPos = 0; G.buka = []; G.cocok = 0; G.kk = G.jenis + G.idx + G.bossHp;
   $('kJudul').textContent = (G.jenis === 'pos' ? 'Pos Kuis ' + (G.idx + 1) + ' dari 5' : 'Tantangan ' + S.bn + ' ' + (4 - G.bossHp) + '/3') + ' · ' + MAPEL_NAMA[q.mapel];
   const t = q.tipe, ops = $('kOps'), ks = $('kSoal'); ops.textContent = '';
   $('kPad').style.display = t === 'a' ? 'grid' : 'none'; $('kJwb').style.display = t === 'a' ? 'block' : 'none'; ops.style.display = t === 'a' ? 'none' : 'grid';
@@ -358,11 +371,11 @@ function kirim(i) {
 }
 function proses(ok, cara) {
   if (ok) {
-    G.benar++; bunyi('benar'); $('kInfo').textContent = 'Benar! 🎉 +' + (G.jenis === 'pos' ? 100 : 150);
+    G.benar++; bunyi('benar'); kEkspresi('ek-jempol'); $('kInfo').textContent = 'Benar! 🎉 +' + (G.jenis === 'pos' ? 100 : 150);
     if (G.jenis === 'pos') { G.skor += 100; G.pos[G.idx] = 1; G.cp = POS[G.idx]; setTimeout(lanjut, 900); }
     else { G.skor += 150; G.bossHp--; G.shake = 1; setTimeout(G.bossHp > 0 ? soalBaru : menang, 1000); }
   } else {
-    G.salah++; bunyi('salah'); G.coba++;
+    G.salah++; bunyi('salah'); kEkspresi('ek-kaget'); G.coba++;
     if (G.jenis === 'pos' && G.coba >= 2) { $('kInfo').textContent = cara + '. Tetap semangat!'; G.pos[G.idx] = 1; G.cp = POS[G.idx]; setTimeout(lanjut, 2200); }
     else { $('kInfo').textContent = 'Belum tepat. ' + cara + '. Coba soal baru ya!'; setTimeout(soalBaru, 2200); }
   }
@@ -375,7 +388,7 @@ function menang() {
   G.mode = 'selesai'; bunyi('menang'); const waktu = Math.min(3600, Math.round(G.t)), tot = G.benar + G.salah, akur = tot ? Math.round(G.benar * 100 / tot) : 0;
   const bintang = 1 + (G.koin >= 70 ? 1 : 0) + (G.salah <= 2 ? 1 : 0), medali = ['perunggu', 'perak', 'emas'][bintang - 1], skor = Math.min(5000, G.skor);
   $('hJudul').textContent = G.stage === 5 ? 'Petualangan Tamat! 🏆' : 'Stage ' + G.stage + ' Selesai! 🎉';
-  $('hBintang').textContent = '⭐'.repeat(bintang) + '☆'.repeat(3 - bintang) + (G.stage === 5 ? '  Gelar: Petualang Cerdas' : '');
+  bintangGambar($('hBintang'), bintang, G.stage === 5 ? 'Gelar: Petualang Cerdas' : ''); $('hChar').src = BASE + (G.stage === 5 ? 'ek-juara' : bintang === 3 ? 'ek-piala' : bintang === 2 ? 'ek-bendera' : 'ek-jempol') + '.webp';
   $('hStat').textContent = 'Skor ' + skor + ' · Koin ' + G.koin + '/100 · Benar ' + G.benar + ' · Salah ' + G.salah + ' · Akurasi ' + akur + '% · Waktu ' + Math.floor(waktu / 60) + ':' + ('0' + waktu % 60).slice(-2) + ' · Medali ' + medali;
   $('hNext').style.display = G.stage < 5 ? 'inline-block' : 'none';
   tampil('paaHasil'); simpan({ skor: skor, koin: G.koin, bintang: bintang, medali: medali, waktu: waktu, stage: G.stage });
@@ -442,9 +455,9 @@ function pasangUI() {
 const ANIM = {};
 function muatSatu(nm) { return new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = BASE + nm + '.webp'; setTimeout(() => ok(null), 15000); }); }
 async function muatGambar() {
-  const f = { idle: 'pak-idle', lari: 'pak-lari', lompat: 'pak-lompat', hati: 'hati', bg: 'bg-hutan', ps: 'platform', hog: 'landak', kura: 'kura', pohon: 'pohon', gbg: 'gurun-bg', gps: 'gurun-platform', kaktus: 'gurun-kaktus', sko: 'kalajengking', unta: 'unta', drone: 'drone', raja: 'raja', kelinci: 'kelinci', rusa: 'rusa', tupai: 'tupai', rubah: 'rubah', kadal: 'kadal', burung: 'burung', kotak: 'misteri-box', surya: 'matahari' };
+  const f = { idle: 'pak-idle', lari: 'pak-lari', lompat: 'pak-lompat', hati: 'hati', bg: 'bg-hutan', ps: 'platform', hog: 'landak', kura: 'kura', pohon: 'pohon', gbg: 'gurun-bg', gps: 'gurun-platform', kaktus: 'gurun-kaktus', sko: 'kalajengking', unta: 'unta', drone: 'drone', raja: 'raja', kelinci: 'kelinci', rusa: 'rusa', koin: 'koin', ekPikir: 'ek-pikir', ekJempol: 'ek-jempol', ekKaget: 'ek-kaget', ekPiala: 'ek-piala', ekBendera: 'ek-bendera', ekJuara: 'ek-juara', depan: 'pak-a-depan', tupai: 'tupai', rubah: 'rubah', kadal: 'kadal', burung: 'burung', kotak: 'misteri-box', surya: 'matahari' };
   await Promise.all(Object.keys(f).map(async k => { const i = await muatSatu(f[k]); if (i) IMG[k] = i; else IMG.gagal = (IMG.gagal || 0) + 1; }));
-  try { const r = await fetch(BASE + 'animasi.json'), j = await r.json(); for (const k in j) ANIM[k] = (await Promise.all((j[k] || []).map(muatSatu))).filter(Boolean); } catch (e) {}
+  try { const r = await fetch(BASE + 'animasi.json'), j = await r.json(); for (const k in j) ANIM[k] = (await Promise.all((j[k] || []).map(muatSatu))).filter(Boolean); ANIM[k].forEach(i => { i.ani = 1; }); } catch (e) {}
 }
 async function init() {
   pasangUI(); efekOn = bacaSuara().efek;
@@ -462,7 +475,7 @@ async function init() {
   U = { nama: String(prof.nama || 'Siswa').trim().slice(0, 14), kelas: kelas, uid: uid, admin: admin };
   try { const pg = await sb.from('adventure_progres').select('data').eq('id_siswa', uid).maybeSingle(); if (pg.data && pg.data.data) { let st = pg.data.data.stages || {}; if (st[1] || st['1'] || st[2] || st['2']) st = { matematika: st }; DATA = Object.assign({}, pg.data.data, { stages: st, pakai: Array.isArray(pg.data.data.pakai) ? pg.data.data.pakai : [], sahabat: pg.data.data.sahabat || '' }); } } catch (e) {}
   $('mSapa').textContent = 'Halo, ' + U.nama + '! Kelas ' + U.kelas + ' · ' + MAPEL_NAMA[MAP];
-  await muatGambar(); tampil('paaMenu'); requestAnimationFrame(loop);
+  await muatGambar(); if (IMG.depan) $('mKarA').src = BASE + 'pak-a-depan.webp'; tampil('paaMenu'); requestAnimationFrame(loop);
 }
 init();
 
