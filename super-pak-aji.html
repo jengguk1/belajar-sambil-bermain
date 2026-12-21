@@ -6,6 +6,8 @@
 <title>Super Pak Aji - Belajar Sambil Bermain</title>
 <link rel="preconnect" href="https://dyxmilgvaymkbzgjtvln.supabase.co" crossorigin>
 <script src="pelacak.js"></script>
+<script src="turnamen-konfig.js"></script>
+<script src="turnamen-klien.js"></script>
 <script>
 (function () {
   var KUNCI = 'lib_supabase_v2';
@@ -795,8 +797,9 @@ function cadanganSoal(mapel, kelas) {
 async function muatPool() {
   if (JENIS !== 'pilihan') return true;
   const kolom = 'pertanyaan, pilihan_a, pilihan_b, pilihan_c, pilihan_d, jawaban_benar';
-  let r = await sb.from('soal').select(kolom + ', kategori').eq('mapel', MAPEL).eq('tingkat', S.kelas).limit(300);
-  if (r.error) r = await sb.from('soal').select(kolom).eq('mapel', MAPEL).eq('tingkat', S.kelas).limit(300);
+  const turn = !!(window.Turnamen && Turnamen.aktif());
+  let r = turn ? await Turnamen.soal(sb) : await sb.from('soal').select(kolom + ', kategori').eq('mapel', MAPEL).eq('tingkat', S.kelas).limit(300);
+  if (r.error && !turn) r = await sb.from('soal').select(kolom).eq('mapel', MAPEL).eq('tingkat', S.kelas).limit(300);
   if (r.error || !Array.isArray(r.data)) r = { data: [] };
   S.pool = r.data.map(function (x) { return { q: String(x.pertanyaan || ''), o: [x.pilihan_a, x.pilihan_b, x.pilihan_c, x.pilihan_d].map(function (z) { return String(z == null ? '' : z); }), k: 'ABCD'.indexOf(String(x.jawaban_benar || '').trim().toUpperCase()), kat: x.kategori }; })
     .filter(function (x) { return x.q && x.k >= 0 && x.o.every(function (z) { return z.trim() !== ''; }); });
@@ -990,6 +993,10 @@ function simpanBuka(n) {
   n = Math.min(STAGE_MAKS, n); if (n > S.bukaMaks) S.bukaMaks = n; try { localStorage.setItem('superaji_buka_' + S.uid + '_' + MAPEL, String(S.bukaMaks)); } catch (e) {}
 }
 function tampilHasil(jenis) {
+  tampilHasilAsli(jenis);
+  if (window.Turnamen && Turnamen.aktif()) { ['spa-b-lanjutst', 'spa-b-lagi', 'spa-b-ubah'].forEach(function (i) { const e = $(i); if (e) e.hidden = true; }); const sl = $('spa-b-selesai'); if (sl) sl.textContent = 'Kembali ke Lobi'; kirimHasilTurnamen(jenis); }
+}
+function tampilHasilAsli(jenis) {
   S.status = 'akhir'; S.hasilJenis = jenis; resetKunci(); S.sesi++; const lulus = jenis === 'menang', akhir = lulus && S.stage >= STAGE_MAKS;
   if (lulus) S.skor += 500 + S.nyawa * 100;
   S.tBenar += S.benar; S.tSalah += S.salah; S.tWaktu += S.waktu; if (lulus) simpanBuka(S.stage + 1);
@@ -1117,7 +1124,7 @@ function bangunPilihStage() {
   const n = S.stagePilih; $('spa-stage-info').textContent = 'Stage ' + n + ' · ' + NAMA_STAGE[n - 1] + ' · Soal ' + TIER[n - 1] + ' · butuh ' + TARGET_STAGE[n - 1] + ' benar';
 }
 function keSetup() { S.sesi++; S.status = 'setup'; L = null; P = null; S.stage = S.stagePilih; bangunPilihStage(); tampilLayar('spa-hasil', false); tampilLayar('spa-jeda', false); tampilLayar('spa-modal', false); $('spa-hitung-w').hidden = true; $('spa-hud').hidden = true; $('spa-kontrol').hidden = true; $('spa-prog').hidden = true; tampilLayar('spa-setup', true); }
-function keMapel() { window.location.href = 'mapel.html?mapel=' + encodeURIComponent(MAPEL); }
+function keMapel() { if (window.Turnamen && Turnamen.aktif()) { keLobiTurnamen(); return; } window.location.href = 'mapel.html?mapel=' + encodeURIComponent(MAPEL); }
 function aturJeda(j) {
   if (j) { if (S.status !== 'main') return; S.status = 'jeda'; resetKunci(); tampilLayar('spa-jeda', true); }
   else { if (S.status !== 'jeda') return; S.status = 'main'; tampilLayar('spa-jeda', false); }
@@ -1179,12 +1186,46 @@ function pasangInput() {
 
 // ================= INISIALISASI =================
 function pesanSetup(t, info) { const e = $('spa-pesan-setup'); e.textContent = t || ''; e.style.color = info ? '#7A5A12' : ''; }
+
+// ================= MODE TURNAMEN (tanpa akun) =================
+async function keLobiTurnamen() { try { if (S.turnPercobaan && !S.turnTerkirim) await kirimHasilTurnamen('keluar'); } catch (e) {} window.Turnamen.lobi(); }
+async function kirimHasilTurnamen(jenis) {
+  if (!S.turnPercobaan || S.turnTerkirim) return; S.turnTerkirim = true; const pesanEl = $('spa-r-pesan');
+  const r = await Turnamen.kirimSkor(sb, { skor: S.skor, benar: S.benar, salah: S.salah, waktu: Math.round(S.waktu), detail: { hasil: jenis, stage: S.stage, kelas: S.kelas } });
+  if (jenis === 'keluar') return;
+  if (r && r.ok) pesanEl.textContent = '🏆 Skor ' + S.skor.toLocaleString('id-ID') + ' tersimpan. Peringkat sementara: #' + r.peringkat + (r.percobaan_tersisa > 0 ? ' · kesempatan tersisa: ' + r.percobaan_tersisa : ' · kesempatan habis');
+  else pesanEl.textContent = 'Skor belum tersimpan: ' + ((r && r.pesan) || 'periksa koneksi internet') + '. Beri tahu panitia.';
+}
+async function initTurnamen() {
+  const TK = window.Turnamen, kode = TK.kode(), KF = window.TURNAMEN_KONFIG || null, sesi = TK.sesi(kode);
+  if (!sesi) { location.replace('turnamen.html?kode=' + encodeURIComponent(kode)); return; }
+  const st = await TK.status(sb);
+  if (!st || st.ok === false) { if (st && /tidak dikenal|Belum terdaftar/i.test(st.pesan || '')) TK.hapusSesi(kode); pesanSetup((st && st.pesan) || 'Tidak dapat menghubungi server turnamen.'); $('spa-b-mulai').textContent = 'Ke Lobi'; $('spa-b-mulai').disabled = false; $('spa-b-mulai').onclick = function () { TK.lobi(); }; return; }
+  if (st.turnamen.mapel !== MAPEL) { const u = new URL(location.href); u.searchParams.set('mapel', st.turnamen.mapel); location.replace(u.href); return; }
+  S.admin = false; S.kelas = klem(parseInt(st.peserta.kelas, 10) || 3, 1, 6); S.nama = bersihNama(st.peserta.nama) || 'Peserta'; S.uid = 'turnamen'; S.turn = st;
+  $('spa-i-kelas').textContent = KF ? KF.namaKelas(st.peserta.kelas) : 'Kelas ' + st.peserta.kelas; $('spa-i-nama').textContent = S.nama;
+  const stageN = st.babak ? st.babak.stage : 1; S.stagePilih = stageN; S.stage = stageN; S.bukaMaks = STAGE_MAKS;
+  const pilih = $('spa-stage-pilih'); if (pilih && pilih.parentNode) pilih.parentNode.hidden = true;
+  $('spa-stage-info').textContent = '🏆 ' + st.turnamen.nama + ' · ' + (st.babak ? st.babak.nama : '') + ' · Stage ' + stageN + ' · Percobaan ' + (st.percobaan_terpakai + 1) + '/' + (st.babak ? st.babak.maks_percobaan : 1);
+  $('spa-b-kembali').textContent = 'Ke Lobi'; $('spa-b-kembali').onclick = keLobiTurnamen;
+  const mulai = $('spa-b-mulai');
+  if (!st.boleh_main) { pesanSetup(st.alasan || 'Belum bisa bermain.'); mulai.textContent = 'Kembali ke Lobi'; mulai.disabled = false; mulai.onclick = keLobiTurnamen; return; }
+  mulai.textContent = 'MULAI BABAK'; mulai.disabled = false; pesanSetup('Satu kali bermain = satu kesempatan. Semangat!', true);
+  mulai.onclick = async function () {
+    mulai.disabled = true; const r = await TK.mulaiPercobaan(sb);
+    if (!r || !r.ok) { pesanSetup((r && r.pesan) || 'Tidak dapat memulai.'); mulai.disabled = false; return; }
+    S.turnPercobaan = r; S.turnTerkirim = false; const ok = await muatPool();
+    if (!ok) { pesanSetup('Soal belum tersedia untuk kelasmu. Hubungi panitia.'); return; }
+    S.siap = true; pesanSetup(''); mulaiGame(S.stagePilih);
+  };
+}
 async function init() {
   kanvas = $('spa-kanvas'); ctx = kanvas.getContext('2d'); Suara.baca(); pasangInput(); ukurPanggung(); requestAnimationFrame(loop);
   $('spa-i-mapel').textContent = NAMA_MAPEL[MAPEL]; $('spa-b-suara').textContent = (Suara.efek || Suara.musik) ? '🔊' : '🔇';
   const gm = await Promise.all([muatGambar('pak', 'pak-aji.webp'), muatGambar('dunia', 'dunia.webp')]);
   if (!gm[0] || !gm[1]) { pesanSetup('Gambar game gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); $('spa-b-mulai').textContent = 'Muat Ulang'; $('spa-b-mulai').disabled = false; $('spa-b-mulai').onclick = function () { location.reload(); }; return; }
   gambarKe($('spa-pot-setup'), 'finish');
+  if (window.Turnamen && Turnamen.aktif()) { await initTurnamen(); return; }
   const ses = await sb.auth.getSession(); if (!ses.data || !ses.data.session) { location.href = 'index.html'; return; }
   const uid = ses.data.session.user.id;
   const pr = await sb.from('profil').select('*, kelas(tingkat)').eq('id', uid).single();

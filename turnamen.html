@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turnamen - Belajar Sambil Bermain</title>
+<link rel="preconnect" href="https://dyxmilgvaymkbzgjtvln.supabase.co" crossorigin>
+<script src="turnamen-konfig.js"></script>
+<script src="turnamen-klien.js"></script>
+<script>
+(function () {
+  var KUNCI = 'lib_supabase_v2';
+  var SUMBER = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+    'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+    'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
+    'https://gcore.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'
+  ];
+  var banner = null;
+  function tampilBanner(teks, tombol, aksi) {
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#F5C542;color:#0B2A4A;font:800 0.85rem Trebuchet MS,sans-serif;padding:9px 16px;border-radius:999px;border:2px solid #7A5A12;box-shadow:0 6px 16px rgba(0,0,0,.4);text-align:center;max-width:90vw;';
+      document.body.appendChild(banner);
+    }
+    banner.textContent = teks + ' ';
+    if (tombol) {
+      var b = document.createElement('button');
+      b.textContent = tombol;
+      b.style.cssText = 'margin-left:6px;padding:4px 10px;border-radius:999px;border:2px solid #0B2A4A;background:#fff;color:#0B2A4A;font:800 0.8rem Trebuchet MS,sans-serif;cursor:pointer;';
+      b.onclick = aksi;
+      banner.appendChild(b);
+    }
+  }
+  function hapusBanner() { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); banner = null; }
+  function libSiap() { return !!(window.supabase && typeof window.supabase.createClient === 'function'); }
+  function jalankanKode(kode) {
+    var s = document.createElement('script');
+    s.text = kode;
+    document.head.appendChild(s);
+    return libSiap();
+  }
+  function ambil(url, ms) {
+    return new Promise(function (ok, gagal) {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctrl) ctrl.abort(); gagal(new Error('waktu habis')); }, ms);
+      fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: 'force-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+        .then(function (txt) { clearTimeout(t); ok(txt); }, function (e) { clearTimeout(t); gagal(e); });
+    });
+  }
+  function siapkanLib() {
+    try {
+      var simpan = localStorage.getItem(KUNCI);
+      if (simpan) { if (jalankanKode(simpan)) return Promise.resolve(); localStorage.removeItem(KUNCI); }
+    } catch (e) {}
+    var i = 0;
+    function coba() {
+      if (i >= SUMBER.length) return Promise.reject(new Error('semua sumber gagal'));
+      var url = SUMBER[i++];
+      return ambil(url, 9000).then(function (txt) {
+        if (txt.length < 50000 || txt.indexOf('createClient') < 0) throw new Error('isi tidak valid');
+        if (!jalankanKode(txt)) throw new Error('library tidak aktif');
+        try { localStorage.setItem(KUNCI, txt); } catch (e) {}
+      }).catch(function () { return coba(); });
+    }
+    return coba();
+  }
+  window.mulaiAplikasi = function () {
+    var el = document.getElementById('kode-app');
+    function jalan() { var s = document.createElement('script'); s.text = el.textContent; document.head.appendChild(s); hapusBanner(); }
+    if (libSiap()) { jalan(); return; }
+    tampilBanner('Menyiapkan aplikasi...');
+    siapkanLib().then(jalan, function () {
+      tampilBanner('Koneksi lambat atau terputus.', 'Coba Lagi', function () { window.mulaiAplikasi(); });
+    });
+  };
+})();
+</script>
+<style>
+  :root { --navy:#0B2A4A; --navy2:#123a63; --gold:#F5C542; --gold2:#C9932A; --cream:#FFF8E7; --green:#2E9E5B; --red:#C43D3D; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body { font-family:'Trebuchet MS','Segoe UI',sans-serif; background:linear-gradient(180deg,#0B2A4A,#123a63 55%,#0B2A4A); color:var(--navy); min-height:100vh; padding:14px 14px 50px; }
+  [hidden] { display:none !important; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#fff; margin-bottom:12px; flex-wrap:wrap; }
+  header h1 { font-size:1.5rem; text-shadow:2px 2px 0 rgba(0,0,0,.35); }
+  header h1 small { display:block; font-size:.75rem; font-weight:600; opacity:.85; text-shadow:none; }
+  .btn { all:unset; box-sizing:border-box; cursor:pointer; text-align:center; padding:10px 18px; min-height:42px; font-weight:800; font-size:.95rem; color:var(--navy); background:linear-gradient(180deg,#FFE28A,var(--gold) 55%,var(--gold2)); border:2px solid #7A5A12; border-radius:999px; display:inline-block; }
+  .btn.sek { color:#fff; background:var(--navy2); border-color:#06162a; }
+  .btn.merah { color:#fff; background:var(--red); border-color:#7d1f1f; }
+  .btn.besar { font-size:1.25rem; padding:14px 30px; min-height:54px; }
+  .btn.kecil { padding:6px 12px; min-height:32px; font-size:.82rem; }
+  .btn:active { transform:scale(.97); } .btn[disabled] { opacity:.5; cursor:default; }
+  .kartu { background:var(--cream); border:3px solid var(--gold2); border-radius:18px; padding:14px 16px; margin-bottom:14px; box-shadow:0 6px 16px rgba(0,0,0,.35); }
+  .kartu h2 { font-size:1.15rem; margin-bottom:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .kecil { font-size:.8rem; color:#666; }
+  .pesan { background:#fff; border:2px solid var(--red); color:var(--red); border-radius:12px; padding:12px; font-weight:800; margin-bottom:12px; }
+  .pesan.ok { border-color:var(--green); color:#1c6e3c; }
+  label { display:block; font-weight:800; font-size:.85rem; margin:8px 0 3px; }
+  input, select { font:inherit; font-weight:700; padding:9px 11px; border:2px solid var(--navy); border-radius:10px; background:#fff; color:var(--navy); min-height:42px; width:100%; }
+  input[type=checkbox] { width:auto; min-height:0; }
+  .baris { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; } .baris > * { flex:1 1 140px; }
+  .chip { display:inline-block; padding:3px 11px; border-radius:999px; font-weight:800; font-size:.78rem; background:#e4e4e4; color:#333; }
+  .chip.hijau { background:var(--green); color:#fff; } .chip.emas { background:var(--gold); color:var(--navy); } .chip.merah { background:var(--red); color:#fff; } .chip.biru { background:var(--navy2); color:#fff; }
+  .tabel-w { overflow-x:auto; border-radius:12px; border:2px solid #e4d3a0; background:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; white-space:nowrap; }
+  td { padding:7px 10px; border-top:1px solid #eee; vertical-align:middle; }
+  tr:nth-child(even) td { background:#fffdf6; } tr.saya td { background:#FFF0BF !important; font-weight:800; }
+  .kosong { text-align:center; color:#777; padding:16px; font-weight:700; }
+  .tab { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .tab button { all:unset; cursor:pointer; padding:7px 14px; border-radius:999px; border:2px solid var(--navy); background:#fff; font-weight:800; font-size:.85rem; } .tab button.on { background:var(--gold); border-color:#7A5A12; }
+  .kartu-t { display:flex; gap:12px; align-items:center; background:#fff; border:2px solid #e4d3a0; border-radius:14px; padding:10px 12px; margin-bottom:8px; cursor:pointer; }
+  .kartu-t img { width:52px; height:52px; object-fit:contain; flex:0 0 auto; }
+  .kartu-t b { display:block; } .kartu-t:active { background:#FFF0BF; }
+  .pin { font-size:2.6rem; font-weight:900; letter-spacing:.3em; text-align:center; background:#fff; border:3px dashed var(--gold2); border-radius:14px; padding:10px; margin:8px 0; }
+  .juara { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .juara div { background:#fff; border:3px solid var(--gold2); border-radius:14px; padding:12px; text-align:center; } .juara .m { font-size:2.2rem; } .juara b { display:block; font-size:1.05rem; }
+  .garis { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:3px 0; font-size:.92rem; }
+  @media (max-width:640px) { header h1 { font-size:1.25rem; } }
+  body.layar { padding-top:22px; } body.layar header .btn, body.layar #v-awal, body.layar #k-akses, body.layar #k-lobi { display:none !important; }
+  body.layar table { font-size:1.35rem; } body.layar th, body.layar td { padding:11px 14px; } body.layar header h1 { font-size:2.2rem; }
+  .kode-besar { font-size:2rem; font-weight:900; letter-spacing:.25em; background:#fff; border:3px solid var(--gold2); border-radius:12px; padding:4px 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🏆 Turnamen<small>Belajar Sambil Bermain – SDN Tamberu 1</small></h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span id="h-kode" class="kode-besar" hidden></span><button class="btn sek" id="b-beranda">← Beranda</button></div>
+  </header>
+  <div id="pesan" class="pesan" hidden></div>
+
+  <section id="v-awal">
+    <div class="kartu"><h2>Masuk ke turnamen</h2>
+      <div class="baris"><div><label for="in-kode">Kode turnamen</label><input id="in-kode" maxlength="8" placeholder="contoh: K7M2QX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em;font-size:1.2rem"></div><div style="flex:0 0 auto"><button class="btn" id="b-buka">Buka</button></div></div>
+      <div class="kecil" style="margin-top:6px">Tidak perlu akun. Cukup isi nama dan kelas.</div>
+    </div>
+    <div class="kartu"><h2>Turnamen yang sedang berjalan</h2><div id="daftar"><div class="kosong">Memuat...</div></div></div>
+  </section>
+
+  <section id="v-turnamen" hidden>
+    <div class="kartu" id="k-info"></div>
+    <div class="kartu" id="k-akses" hidden>
+      <div class="tab"><button id="t-daftar" class="on">📝 Daftar</button><button id="t-masuk">🔑 Sudah daftar? Masuk</button></div>
+      <div id="f-daftar">
+        <div class="baris"><div><label for="d-nama">Nama (2-24 huruf)</label><input id="d-nama" maxlength="24" autocomplete="off"></div><div><label for="d-kelas">Kelas</label><select id="d-kelas"></select></div></div>
+        <label for="d-sekolah">Asal sekolah (boleh dikosongkan)</label><input id="d-sekolah" maxlength="40" autocomplete="off">
+        <div style="margin-top:12px"><button class="btn" id="b-daftar">Daftar Sekarang</button></div>
+      </div>
+      <div id="f-masuk" hidden>
+        <div class="baris"><div><label for="m-nama">Nama</label><input id="m-nama" maxlength="24" autocomplete="off"></div><div><label for="m-kelas">Kelas</label><select id="m-kelas"></select></div><div><label for="m-pin">PIN (4 angka)</label><input id="m-pin" maxlength="4" inputmode="numeric" autocomplete="off"></div></div>
+        <div style="margin-top:12px"><button class="btn" id="b-masuk">Masuk</button></div>
+      </div>
+    </div>
+    <div class="kartu" id="k-pin" hidden>
+      <h2>✅ Pendaftaran berhasil!</h2><div class="kecil">Catat PIN ini. PIN dipakai bila kamu masuk dari perangkat lain.</div><div class="pin" id="pin-nilai">0000</div>
+      <button class="btn" id="b-lanjut">Lanjut ke Lobi →</button>
+    </div>
+    <div class="kartu" id="k-lobi" hidden></div>
+    <div class="kartu" id="k-klasemen" hidden>
+      <h2>📊 Papan Klasemen <span class="kecil" id="kl-info"></span></h2>
+      <div class="tab" id="kl-babak"></div><div class="tab" id="kl-kelas"></div>
+      <div id="kl-isi"></div>
+    </div>
+    <div class="kartu" id="k-juara" hidden><h2>🏆 Juara</h2><div id="juara-isi"></div></div>
+  </section>
+</div>
+
+<script type="text/plain" id="kode-app">
+const SUPABASE_URL = "https://dyxmilgvaymkbzgjtvln.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR5eG1pbGd2YXlta2J6Z2p0dmxuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4NDI0NTAsImV4cCI6MjEwNTQxODQ1MH0.FbzeXaVS2WIhbd1U3RMoqvYxieD-_x-o7PYmS4zmrcE";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = function (id) { return document.getElementById(id); };
+const KF = window.TURNAMEN_KONFIG, TK = window.Turnamen;
+const PRM = new URLSearchParams(location.search), LAYAR = PRM.get('layar') === '1';
+let kode = null, info = null, sesi = null, stat = null, babakPilih = null, kelasPilih = '', adaTabBabak = false;
+function el(tag, teks, kelas) { const e = document.createElement(tag); if (teks !== undefined && teks !== null) e.textContent = teks; if (kelas) e.className = kelas; return e; }
+function pesan(t, ok) { const p = $('pesan'); p.textContent = t || ''; p.className = 'pesan' + (ok ? ' ok' : ''); p.hidden = !t; }
+function mmss(d) { d = Math.round(d || 0); return Math.floor(d / 60) + ':' + ('0' + (d % 60)).slice(-2); }
+async function rpc(fn, args) { const r = await sb.rpc(fn, args || {}); if (r.error) throw new Error(r.error.message || 'Gagal terhubung'); return r.data; }
+function chipStatus(s) { const m = { draft: ['Draft', ''], pendaftaran: ['Pendaftaran dibuka', 'hijau'], berlangsung: ['Sedang berlangsung', 'emas'], selesai: ['Selesai', 'biru'], menunggu: ['Menunggu', ''], buka: ['Dibuka', 'hijau'], tutup: ['Ditutup', 'merah'] }[s] || [s, '']; return el('span', m[0], 'chip ' + m[1]); }
+
+// ---------------- beranda turnamen ----------------
+async function muatDaftar() {
+  const w = $('daftar'); w.innerHTML = '';
+  try { const rows = await rpc('turnamen_terbuka'); if (!rows || !rows.length) { w.appendChild(el('div', 'Belum ada turnamen yang dibuka. Tanyakan kode kepada guru.', 'kosong')); return; }
+    rows.forEach(function (t) { const g = KF.cariGame(t.game), d = el('div', '', 'kartu-t'); const im = document.createElement('img'); im.alt = ''; if (g) im.src = g.ikon; im.onerror = function () { im.style.visibility = 'hidden'; }; d.appendChild(im);
+      const c = el('div'); c.appendChild(el('b', t.nama)); c.appendChild(el('span', (g ? g.nama : t.game) + ' · ' + KF.namaMapel(t.mapel) + ' · ' + KF.ringkasKelas(t.kelas_izin), 'kecil')); const l = el('div'); l.style.marginTop = '4px'; l.appendChild(chipStatus(t.status)); l.appendChild(document.createTextNode(' ' + t.jumlah_peserta + ' peserta' + (t.babak_nama && t.status === 'berlangsung' ? ' · ' + t.babak_nama : ''))); c.appendChild(l); d.appendChild(c);
+      d.onclick = function () { buka(t.kode); }; w.appendChild(d); });
+  } catch (e) { w.appendChild(el('div', 'Gagal memuat daftar turnamen.', 'kosong')); }
+}
+async function buka(k) {
+  k = String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (k.length < 4) { pesan('Masukkan kode turnamen dengan benar.'); return; }
+  try { const r = await rpc('info_turnamen', { p_kode: k }); if (!r) { pesan('Kode turnamen tidak ditemukan.'); return; } pesan(''); kode = k; info = r; sesi = TK.sesi(k); history.replaceState(null, '', '?kode=' + k + (LAYAR ? '&layar=1' : ''));
+    $('v-awal').hidden = true; $('v-turnamen').hidden = false; $('h-kode').textContent = k; $('h-kode').hidden = false; babakPilih = null; await tampil(true); }
+  catch (e) { pesan('Gagal membuka turnamen: ' + e.message); }
+}
+function isiKelas(sel) { sel.innerHTML = ''; (info.kelas_izin || []).slice().sort(function (a, b) { return a - b; }).forEach(function (n) { const o = document.createElement('option'); o.value = n; o.textContent = KF.namaKelas(n); sel.appendChild(o); }); }
+function babakAktifObj() { return (info.babak || []).filter(function (b) { return b.urutan === Math.max(info.babak_aktif, 1); })[0] || null; }
+
+// ---------------- tampilan turnamen ----------------
+function renderInfo() {
+  const k = $('k-info'); k.innerHTML = ''; const g = KF.cariGame(info.game), h = el('h2', info.nama); h.appendChild(chipStatus(info.status)); k.appendChild(h);
+  const bar = (a, b) => { const d = el('div', '', 'garis'); d.appendChild(el('span', a)); d.appendChild(el('b', b)); k.appendChild(d); };
+  bar('Game', g ? g.nama : info.game); bar('Mata pelajaran', KF.namaMapel(info.mapel)); bar('Kelas yang boleh ikut', KF.ringkasKelas(info.kelas_izin) + (info.pisah_kelas ? ' (klasemen terpisah per kelas)' : ''));
+  bar('Peserta', info.jumlah_peserta + (info.maks_peserta ? ' / ' + info.maks_peserta : ''));
+  const b = el('div', '', 'tab'); b.style.marginTop = '8px'; (info.babak || []).forEach(function (x) { const c = el('span', x.nama + (x.lolos ? ' (lolos ' + x.lolos + ')' : ''), 'chip ' + (x.urutan === info.babak_aktif && info.status === 'berlangsung' ? 'emas' : '')); b.appendChild(c); }); k.appendChild(b);
+}
+function renderAkses() {
+  const adaDaftar = info.status === 'pendaftaran'; $('k-akses').hidden = !!sesi; $('k-pin').hidden = true; if (sesi) return;
+  isiKelas($('d-kelas')); isiKelas($('m-kelas')); $('t-daftar').hidden = !adaDaftar; if (!adaDaftar) { gantiTab('masuk'); pesan('Pendaftaran ' + (info.status === 'draft' ? 'belum dibuka' : 'sudah ditutup') + '. Jika kamu sudah mendaftar, masuk dengan PIN.'); } else pesan('');
+}
+function gantiTab(t) { $('f-daftar').hidden = t !== 'daftar'; $('f-masuk').hidden = t !== 'masuk'; $('t-daftar').classList.toggle('on', t === 'daftar'); $('t-masuk').classList.toggle('on', t === 'masuk'); }
+async function segarLobi() {
+  const w = $('k-lobi'); if (!sesi) { w.hidden = true; return; }
+  try { stat = await rpc('status_peserta', { p_peserta: sesi.id_peserta, p_token: sesi.token }); } catch (e) { stat = null; }
+  if (!stat || stat.ok === false) { if (stat === null) { return; } TK.hapusSesi(kode); sesi = null; w.hidden = true; renderAkses(); return; }
+  w.hidden = false; w.innerHTML = ''; const h = el('h2', '👤 ' + stat.peserta.nama); h.appendChild(el('span', KF.namaKelas(stat.peserta.kelas), 'chip biru')); w.appendChild(h);
+  const bar = (a, b) => { const d = el('div', '', 'garis'); d.appendChild(el('span', a)); d.appendChild(el('b', b)); w.appendChild(d); };
+  if (stat.babak) { bar('Babak', stat.babak.nama + ' · Stage ' + stat.babak.stage); bar('Kesempatan bermain', stat.percobaan_terpakai + ' dari ' + stat.babak.maks_percobaan); }
+  if (stat.skor_terbaik !== null && stat.skor_terbaik !== undefined) { bar('Skor terbaikmu', String(stat.skor_terbaik)); bar('Peringkat sementara', '#' + stat.peringkat); }
+  if (sesi.pin) bar('PIN-mu', sesi.pin);
+  const aksi = el('div'); aksi.style.marginTop = '10px';
+  if (stat.boleh_main) { const g = KF.cariGame(info.game); const b = el('button', '▶ Mulai Main', 'btn besar'); b.onclick = function () { if (!g || !g.siap) { pesan('Game ini belum siap untuk turnamen.'); return; } location.href = g.url + '?mapel=' + encodeURIComponent(info.mapel) + '&t=' + encodeURIComponent(kode); }; aksi.appendChild(b); }
+  else aksi.appendChild(el('div', stat.alasan || 'Menunggu aba-aba panitia.', 'pesan ok'));
+  const kel = el('button', 'Keluar', 'btn sek kecil'); kel.style.marginLeft = '10px'; kel.onclick = function () { TK.hapusSesi(kode); sesi = null; stat = null; $('k-lobi').hidden = true; renderAkses(); }; aksi.appendChild(kel); w.appendChild(aksi);
+}
+async function segarKlasemen() {
+  const sudah = info.status !== 'draft' && (info.babak_aktif >= 1 || info.status === 'selesai'); $('k-klasemen').hidden = !sudah; if (!sudah) return;
+  const daftarBabak = (info.babak || []).filter(function (b) { return info.status === 'selesai' || b.urutan <= info.babak_aktif; });
+  if (babakPilih === null || !daftarBabak.some(function (b) { return b.urutan === babakPilih; }) || (LAYAR && !adaTabBabak)) babakPilih = info.status === 'selesai' ? daftarBabak[daftarBabak.length - 1].urutan : info.babak_aktif;
+  const tb = $('kl-babak'); tb.innerHTML = ''; if (!LAYAR) daftarBabak.forEach(function (b) { const x = el('button', b.nama); if (b.urutan === babakPilih) x.className = 'on'; x.onclick = function () { babakPilih = b.urutan; adaTabBabak = true; segarKlasemen(); }; tb.appendChild(x); });
+  const tk = $('kl-kelas'); tk.innerHTML = ''; if (!info.pisah_kelas && (info.kelas_izin || []).length > 1 && !LAYAR) { [['', 'Semua kelas']].concat(info.kelas_izin.slice().sort(function (a, b) { return a - b; }).map(function (n) { return [String(n), KF.namaKelas(n)]; })).forEach(function (p) { const x = el('button', p[1]); if (kelasPilih === p[0]) x.className = 'on'; x.onclick = function () { kelasPilih = p[0]; segarKlasemen(); }; tk.appendChild(x); }); }
+  let rows = []; try { rows = await rpc('klasemen', { p_kode: kode, p_urutan: babakPilih, p_kelas: (!info.pisah_kelas && kelasPilih) ? parseInt(kelasPilih, 10) : null }) || []; } catch (e) { return; }
+  const w = $('kl-isi'); w.innerHTML = ''; const b = daftarBabak.filter(function (x) { return x.urutan === babakPilih; })[0]; $('kl-info').textContent = b ? '· ' + b.nama + (b.lolos ? ' · ' + b.lolos + ' teratas lolos' : '') : '';
+  if (!rows.length) { w.appendChild(el('div', 'Belum ada data.', 'kosong')); return; }
+  const grup = {}; rows.forEach(function (r) { const k = info.pisah_kelas ? r.kelas : 0; (grup[k] = grup[k] || []).push(r); });
+  Object.keys(grup).sort(function (a, b) { return a - b; }).forEach(function (kk) {
+    if (info.pisah_kelas) { const h = el('h2', KF.namaKelas(kk)); h.style.marginTop = '8px'; w.appendChild(h); }
+    const tw = el('div', '', 'tabel-w'), t = document.createElement('table'), th = document.createElement('thead'), tr = document.createElement('tr'); ['#', 'Nama', 'Kelas', 'Skor', 'Benar', 'Waktu', 'Main', ''].forEach(function (c) { tr.appendChild(el('th', c)); }); th.appendChild(tr); t.appendChild(th);
+    const tbd = document.createElement('tbody'); grup[kk].forEach(function (r) { const x = document.createElement('tr'); if (sesi && sesi.nama && r.nama.toLowerCase() === String(sesi.nama).toLowerCase() && r.kelas === sesi.kelas) x.className = 'saya';
+      const medali = r.skor === null ? '-' : (r.peringkat === 1 ? '🥇' : r.peringkat === 2 ? '🥈' : r.peringkat === 3 ? '🥉' : String(r.peringkat));
+      [medali, r.nama, KF.namaKelas(r.kelas), r.skor === null ? '-' : String(r.skor), r.benar === null ? '-' : String(r.benar), r.waktu === null ? '-' : mmss(r.waktu), String(r.percobaan), r.lolos ? '✅ Lolos' : ''].forEach(function (c) { x.appendChild(el('td', c)); }); tbd.appendChild(x); });
+    t.appendChild(tbd); tw.appendChild(t); w.appendChild(tw); });
+}
+async function segarJuara() {
+  const box = $('k-juara'); box.hidden = info.status !== 'selesai'; if (box.hidden) return;
+  let rows = []; try { rows = await rpc('papan_juara', { p_kode: kode }) || []; } catch (e) { return; } const w = $('juara-isi'); w.innerHTML = '';
+  if (!rows.length) { w.appendChild(el('div', 'Belum ada juara.', 'kosong')); return; }
+  const grup = {}; rows.forEach(function (r) { (grup[r.kelas === null ? 0 : r.kelas] = grup[r.kelas === null ? 0 : r.kelas] || []).push(r); });
+  Object.keys(grup).sort(function (a, b) { return a - b; }).forEach(function (kk) { if (+kk) { const h = el('h2', KF.namaKelas(kk)); h.style.margin = '8px 0'; w.appendChild(h); }
+    const g = el('div', '', 'juara'); grup[kk].forEach(function (r) { const d = el('div'); d.appendChild(el('div', r.juara === 1 ? '🥇' : r.juara === 2 ? '🥈' : '🥉', 'm')); d.appendChild(el('b', r.nama)); d.appendChild(el('span', 'Juara ' + r.juara + ' · skor ' + r.skor, 'kecil')); g.appendChild(d); }); w.appendChild(g); });
+}
+async function tampil(awal) {
+  renderInfo(); if (awal) renderAkses(); await segarLobi(); await segarKlasemen(); await segarJuara();
+}
+async function segarBerkala() {
+  if (!kode || document.visibilityState === 'hidden') return;
+  try { const r = await rpc('info_turnamen', { p_kode: kode }); if (r) { info = r; renderInfo(); if (!sesi) renderAkses(); await segarLobi(); await segarKlasemen(); await segarJuara(); } } catch (e) {}
+}
+// ---------------- aksi ----------------
+async function daftar() {
+  const nama = $('d-nama').value.trim(), kelas = parseInt($('d-kelas').value, 10); if (nama.length < 2) { pesan('Isi nama dengan benar (minimal 2 huruf).'); return; }
+  $('b-daftar').disabled = true;
+  try { const r = await rpc('daftar_turnamen', { p_kode: kode, p_nama: nama, p_kelas: kelas, p_sekolah: $('d-sekolah').value.trim() || null });
+    if (!r.ok) { pesan(r.pesan || 'Pendaftaran gagal.'); } else { pesan(''); sesi = { id_peserta: r.id_peserta, token: r.token, nama: r.nama, kelas: r.kelas, pin: r.pin }; TK.simpanSesi(kode, sesi); $('k-akses').hidden = true; $('pin-nilai').textContent = r.pin; $('k-pin').hidden = false; info.jumlah_peserta++; renderInfo(); }
+  } catch (e) { pesan('Pendaftaran gagal: ' + e.message); } $('b-daftar').disabled = false;
+}
+async function masuk() {
+  const nama = $('m-nama').value.trim(), kelas = parseInt($('m-kelas').value, 10), pin = $('m-pin').value.trim(); $('b-masuk').disabled = true;
+  try { const r = await rpc('masuk_turnamen', { p_kode: kode, p_nama: nama, p_kelas: kelas, p_pin: pin });
+    if (!r.ok) pesan(r.pesan || 'Gagal masuk.'); else { pesan(''); sesi = { id_peserta: r.id_peserta, token: r.token, nama: r.nama, kelas: r.kelas, pin: pin }; TK.simpanSesi(kode, sesi); $('k-akses').hidden = true; await tampil(true); }
+  } catch (e) { pesan('Gagal masuk: ' + e.message); } $('b-masuk').disabled = false;
+}
+async function init() {
+  $('b-beranda').onclick = function () { location.href = 'beranda.html'; }; $('b-buka').onclick = function () { buka($('in-kode').value); }; $('in-kode').onkeydown = function (e) { if (e.key === 'Enter') buka($('in-kode').value); };
+  $('t-daftar').onclick = function () { gantiTab('daftar'); }; $('t-masuk').onclick = function () { gantiTab('masuk'); }; $('b-daftar').onclick = daftar; $('b-masuk').onclick = masuk;
+  $('b-lanjut').onclick = async function () { $('k-pin').hidden = true; await tampil(true); };
+  if (LAYAR) document.body.classList.add('layar');
+  const k = PRM.get('kode'); if (k) await buka(k); else await muatDaftar();
+  setInterval(segarBerkala, LAYAR ? 8000 : 10000);
+}
+window.__turnamen = { get info() { return info; }, get sesi() { return sesi; }, get stat() { return stat; }, buka: buka };
+init();
+</script>
+<script>mulaiAplikasi();</script>
+</body>
+</html>
