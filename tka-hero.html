@@ -165,6 +165,49 @@
   #quiz.dua { display: grid; grid-template-columns: 41% 1fr; grid-template-areas: 'kepala kepala' 'bacaan tanya' 'bacaan opsi' 'bacaan bahas'; grid-template-rows: auto auto auto 1fr; column-gap: calc(var(--u) * 14); align-items: start; max-height: 62%; }
   #quiz.dua .q-kepala { grid-area: kepala; } #quiz.dua #q-bacaan { grid-area: bacaan; max-height: calc(var(--u) * 205); margin-bottom: 0; font-size: calc(var(--u) * 16); } #quiz.dua #q-tanya { grid-area: tanya; font-size: calc(var(--u) * 19); } #quiz.dua #q-opsi { grid-area: opsi; grid-template-columns: 1fr; } #quiz.dua #q-bahas { grid-area: bahas; } #quiz.dua .opsi { font-size: calc(var(--u) * 17); min-height: calc(var(--u) * 42); padding: calc(var(--u) * 5) calc(var(--u) * 9); }
   #q-lanjut { margin-top: calc(var(--u) * 8); }
+  /* ---------- battle ---------- */
+  #vs-quiz { position: absolute; left: 2%; right: 2%; bottom: 2%; max-height: 56%; overflow-y: auto; background: linear-gradient(#FFF9E6, #FFEFC2); color: #1b2740; border: calc(var(--u) * 4) solid var(--emas-tua); border-radius: calc(var(--u) * 18); padding: calc(var(--u) * 12) calc(var(--u) * 16); box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 24) rgba(0,0,0,.55); }
+  .vs-kepala { display: flex; gap: calc(var(--u) * 8); align-items: center; justify-content: space-between; font-weight: 900; font-size: calc(var(--u) * 17); margin-bottom: calc(var(--u) * 6); color: #5a3d00; }
+  .vs-hp-q { letter-spacing: 1px; color: #c4162a; }
+  #vs-q-bacaan { background: #fff; border: calc(var(--u) * 2) dashed #b8963c; border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 8) calc(var(--u) * 12); font-size: calc(var(--u) * 17); line-height: 1.38; max-height: calc(var(--u) * 150); overflow-y: auto; margin-bottom: calc(var(--u) * 8); -webkit-user-select: text; user-select: text; }
+  #vs-q-tanya { font-weight: 900; font-size: calc(var(--u) * 21); line-height: 1.28; margin-bottom: calc(var(--u) * 8); -webkit-user-select: text; user-select: text; }
+  #vs-q-opsi { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 8); }
+  .opsi { display: flex; gap: calc(var(--u) * 8); align-items: center; text-align: left; padding: calc(var(--u) * 8) calc(var(--u) * 10); border-radius: calc(var(--u) * 12); border: calc(var(--u) * 3) solid #c9a24a; background: #fff; color: #1b2740; font-weight: 800; font-size: calc(var(--u) * 19); line-height: 1.2; min-height: calc(var(--u) * 48); }
+  .opsi .huruf { flex: 0 0 auto; width: calc(var(--u) * 30); height: calc(var(--u) * 30); border-radius: 50%; background: var(--emas); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 900; }
+  .opsi.benar { background: #bff0c8; border-color: #1f9d3a; }
+  .opsi.salah { background: #ffc9cd; border-color: #d1222f; }
+  .opsi.coret { opacity: .3; text-decoration: line-through; pointer-events: none; }
+  .opsi:disabled { cursor: default; }
+  #vs-q-bahas { margin-top: calc(var(--u) * 8); background: #eaf6ff; border: calc(var(--u) * 3) solid #3b8fd0; border-radius: calc(var(--u) * 12); padding: calc(var(--u) * 8) calc(var(--u) * 12); font-size: calc(var(--u) * 18); line-height: 1.35; }
+  #vs-q-bahas b { display: block; font-size: calc(var(--u) * 20); }
+  #vs-q-bahas.ok { background: #e7f9ea; border-color: #1f9d3a; }
+  #vs-quiz.dua { display: grid; grid-template-columns: 41% 1fr; grid-template-areas: 'kepala kepala' 'bacaan tanya' 'bacaan opsi' 'bacaan bahas'; grid-template-rows: auto auto auto 1fr; column-gap: calc(var(--u) * 14); align-items: start; max-height: 62%; }
+  #vs-quiz.dua .vs-kepala { grid-area: kepala; } #vs-quiz.dua #vs-q-bacaan { grid-area: bacaan; max-height: calc(var(--u) * 205); margin-bottom: 0; font-size: calc(var(--u) * 16); } #vs-quiz.dua #vs-q-tanya { grid-area: tanya; font-size: calc(var(--u) * 19); } #vs-quiz.dua #vs-q-opsi { grid-area: opsi; grid-template-columns: 1fr; } #vs-quiz.dua #vs-q-bahas { grid-area: bahas; } #vs-quiz.dua .opsi { font-size: calc(var(--u) * 17); min-height: calc(var(--u) * 42); padding: calc(var(--u) * 5) calc(var(--u) * 9); }
+  #vs-q-lanjut { margin-top: calc(var(--u) * 8); }
+  
+  #stage.vsmode #hud, #stage.vsmode #kontrol, #stage.vsmode #quiz, #stage.vsmode #combo, #stage.vsmode #info-aksi { display: none !important; }
+  #vs-hud { position: absolute; left: 0; right: 0; top: 0; padding: calc(var(--u) * 8) calc(var(--u) * 12); display: flex; justify-content: space-between; gap: calc(var(--u) * 10); align-items: flex-start; pointer-events: none; }
+  .vs-sisi { flex: 1; background: rgba(6,26,48,.78); border: calc(var(--u) * 2) solid rgba(255,255,255,.3); border-radius: calc(var(--u) * 14); padding: calc(var(--u) * 6) calc(var(--u) * 12); }
+  .vs-sisi.kanan { text-align: right; }
+  .vs-sisi b { font-size: calc(var(--u) * 19); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vs-sisi small { font-size: calc(var(--u) * 14); opacity: .9; }
+  .vs-bar { height: calc(var(--u) * 14); background: #3a0a10; border-radius: 999px; overflow: hidden; margin: calc(var(--u) * 4) 0; border: calc(var(--u) * 2) solid rgba(0,0,0,.5); }
+  .vs-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(#7CFF8A, #1fbf3a); transition: width .5s; }
+  .vs-sisi.kanan .vs-bar i { margin-left: auto; background: linear-gradient(#ff8a8a, #e0303a); }
+  .vs-tengah { text-align: center; min-width: calc(var(--u) * 110); background: rgba(6,26,48,.78); border: calc(var(--u) * 2) solid var(--emas); border-radius: calc(var(--u) * 14); padding: calc(var(--u) * 4) calc(var(--u) * 10); }
+  .vs-tengah b { font-size: calc(var(--u) * 16); color: var(--emas); display: block; }
+  #vs-waktu { font-size: calc(var(--u) * 34); font-weight: 900; line-height: 1; }
+  #vs-waktu.genting { color: #ff5a64; animation: denyut 0.6s infinite; }
+  #vs-toast { position: absolute; left: 50%; top: 20%; transform: translateX(-50%); background: rgba(6,26,48,.9); border: calc(var(--u) * 3) solid var(--emas); border-radius: calc(var(--u) * 16); padding: calc(var(--u) * 8) calc(var(--u) * 20); font-weight: 900; font-size: calc(var(--u) * 26); color: var(--emas); pointer-events: none; text-align: center; max-width: 90%; }
+  #vs-q-status { margin-top: calc(var(--u) * 8); font-weight: 800; font-size: calc(var(--u) * 18); color: #5a3d00; }
+  #vs-keluar { position: absolute; right: calc(var(--u) * 12); bottom: calc(var(--u) * 12); }
+  .lobi-kartu { margin-bottom: 12px; text-align: center; }
+  .lobi-kartu .sub { margin: 8px 0 0; }
+  .gabung { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+  .gabung input { width: 110px; text-align: center; font-weight: 900; font-size: 1.3rem; letter-spacing: 4px; border-radius: 12px; border: 3px solid #c9a24a; padding: 8px; text-transform: uppercase; }
+  #l-kode-besar { font-size: 2.2rem; font-weight: 900; color: var(--emas); letter-spacing: 6px; margin: 8px 0; }
+  .menu-tombol .btn-battle { background: linear-gradient(#ff8a8a, #e0303a); color: #fff; border: 3px solid #7a0f16; border-radius: 16px; padding: 12px 22px; font-weight: 900; font-size: 1.05rem; box-shadow: 0 4px 0 #7a0f16; }
+  
   /* ---------- overlay hasil / jeda ---------- */
   .overlay { position: absolute; inset: 0; background: rgba(4,14,28,.82); display: flex; align-items: center; justify-content: center; padding: calc(var(--u) * 12); z-index: 20; }
   .modal { background: linear-gradient(#17406f, #0B2A4A); border: calc(var(--u) * 4) solid var(--emas); border-radius: calc(var(--u) * 22); padding: calc(var(--u) * 18) calc(var(--u) * 24); text-align: center; max-width: 94%; max-height: 96%; overflow-y: auto; box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 40) rgba(0,0,0,.6); }
@@ -208,6 +251,7 @@
     <button class="btn-emas" id="m-main">▶ Mulai Petualangan</button>
     <button class="btn-abu" id="m-peta">🗺 Peta Dunia</button>
     <button class="btn-abu" id="m-koleksi">💎 Koleksi</button>
+    <button class="btn-battle" id="m-battle">⚔ Battle 1 lawan 1</button>
   </div>
   <p class="sub" style="text-align:center;margin-top:16px;opacity:.75" id="m-info"></p>
 </div></div>
@@ -224,6 +268,15 @@
   <div class="koleksi-grid" id="k-daftar"></div>
 </div></div>
 
+<!-- ============ LOBI BATTLE ============ -->
+<div id="lobi" class="layar" hidden><div class="isi">
+  <div class="bar"><button class="btn-kecil" id="l-kembali">← Menu</button><div><div class="judul">⚔ Battle TKA Hero</div><div class="sub" id="l-sub"></div></div></div>
+  <div class="kartu lobi-kartu"><button class="btn-emas" id="l-cari">🔎 Cari Lawan Acak (online)</button><p class="sub">Dipasangkan dengan siswa lain yang juga sedang mencari lawan di kelas dan mapel yang sama.</p></div>
+  <div class="kartu lobi-kartu"><button class="btn-abu" id="l-buat">🏠 Buat Ruangan</button><div class="gabung"><input id="l-kode" maxlength="4" placeholder="KODE" autocomplete="off"><button class="btn-abu" id="l-gabung">Gabung</button></div><p class="sub">Buat ruangan lalu bagikan kode 4 hurufnya kepada temanmu, atau masukkan kode dari temanmu.</p></div>
+  <div class="kartu lobi-kartu"><b>🤖 Latihan melawan Komputer</b><p class="sub">Tidak perlu lawan dan tidak memakai koneksi real-time.</p><div class="menu-tombol" style="margin-top:10px"><button class="btn-abu l-com" data-l="mudah">Mudah</button><button class="btn-abu l-com" data-l="sedang">Sedang</button><button class="btn-abu l-com" data-l="sulit">Sulit</button></div></div>
+  <div id="l-status" class="kartu lobi-kartu" hidden><div id="l-teks"></div><div id="l-kode-besar" hidden></div><button class="btn-abu" id="l-batal">Batal</button></div>
+</div></div>
+
 <!-- ============ PERMAINAN ============ -->
 <div id="stage" hidden>
   <canvas id="cv"></canvas>
@@ -232,6 +285,21 @@
     <div id="hud-judul"><b id="h-nama"></b><small id="h-sub"></small></div>
     <div><button class="btn-hud" id="h-suara" aria-label="Suara">🔊</button><button class="btn-hud" id="h-jeda" aria-label="Jeda">⏸</button></div>
   </div>
+  <div id="vs-hud" hidden>
+    <div class="vs-sisi"><b id="vs-n1"></b><div class="vs-bar"><i id="vs-hp1"></i></div><small id="vs-p1"></small></div>
+    <div class="vs-tengah"><b id="vs-ronde">Ronde 1/10</b><div id="vs-waktu">25</div></div>
+    <div class="vs-sisi kanan"><b id="vs-n2"></b><div class="vs-bar"><i id="vs-hp2"></i></div><small id="vs-p2"></small></div>
+  </div>
+  <div id="vs-toast" hidden></div>
+  <div id="vs-quiz" hidden>
+    <div class="vs-kepala"><span id="vs-q-info"></span></div>
+    <div id="vs-q-bacaan" hidden></div>
+    <div id="vs-q-tanya"></div>
+    <div id="vs-q-opsi"></div>
+    <div id="vs-q-status"></div>
+    <div id="vs-q-bahas" hidden></div>
+  </div>
+  <button class="btn-hud" id="vs-keluar" hidden aria-label="Keluar">✖</button>
   <div id="combo" hidden></div>
   <div id="info-aksi" hidden></div>
   <div id="toast" hidden></div>
@@ -379,7 +447,7 @@ const Au = {
 
 // ===================== KEADAAN =====================
 const G = { mode: 'memuat', uid: null, admin: false, kelas: 3, grade: 3, nama: 'Siswa', hero: 'cowok', bank: [], prog: null, run: null, siap: false };
-function progBaru() { return { hero: 'cowok', stages: {}, koin: 0, xp: 0, gems: [], intro: false }; }
+function progBaru() { return { hero: 'cowok', stages: {}, koin: 0, xp: 0, gems: [], intro: false, battle: { menang: 0, kalah: 0, seri: 0, komputer: 0 } }; }
 function kunciProg() { return 'tka_hero_v1_' + G.uid + '_k' + G.grade + (MODE_DB ? '_' + MAPEL : ''); }
 function muatProg() { try { const p = JSON.parse(localStorage.getItem(kunciProg()) || 'null'); G.prog = p && p.stages ? Object.assign(progBaru(), p) : progBaru(); } catch (e) { G.prog = progBaru(); } G.hero = G.prog.hero === 'cewek' ? 'cewek' : 'cowok'; }
 function simpanProg() { try { G.prog.hero = G.hero; localStorage.setItem(kunciProg(), JSON.stringify(G.prog)); } catch (e) {} }
@@ -390,12 +458,12 @@ function jumlahSelesai() { return Object.values(G.prog.stages).filter((s) => s.s
 
 // ===================== LAYAR =====================
 function tampil(nama) {
-  ['menu', 'peta', 'koleksi'].forEach((n) => { $(n).hidden = n !== nama; }); $('stage').hidden = nama !== 'stage'; document.body.classList.toggle('main', nama === 'stage'); G.mode = nama === 'stage' ? G.mode : nama;
+  ['menu', 'peta', 'koleksi', 'lobi'].forEach((n) => { $(n).hidden = n !== nama; }); $('stage').hidden = nama !== 'stage'; document.body.classList.toggle('main', nama === 'stage'); G.mode = nama === 'stage' ? G.mode : nama;
   if (nama === 'menu') { renderMenu(); Au.main('menu'); } if (nama === 'peta') renderPeta(); if (nama === 'koleksi') renderKoleksi();
 }
 function rapat(n) { return n.toLocaleString('id-ID'); }
 function renderMenu() {
-  const p = G.prog; $('m-stat').innerHTML = '<span>👤 ' + esc(G.nama) + ' · Kelas ' + G.kelas + '</span><span>🎖 Level ' + levelDariXp(p.xp) + ' (' + rapat(p.xp) + ' XP)</span><span><img src="' + BASE + 'koin.webp" alt=""> ' + rapat(p.koin) + '</span><span>💎 ' + p.gems.length + '/5</span>';
+  const p = G.prog; $('m-stat').innerHTML = '<span>👤 ' + esc(G.nama) + ' · Kelas ' + G.kelas + '</span><span>🎖 Level ' + levelDariXp(p.xp) + ' (' + rapat(p.xp) + ' XP)</span><span><img src="' + BASE + 'koin.webp" alt=""> ' + rapat(p.koin) + '</span><span>💎 ' + p.gems.length + '/5</span><span>⚔ ' + ((p.battle || {}).menang || 0) + ' menang</span>';
   $('m-hero').innerHTML = ['cowok', 'cewek'].map((h) => '<button class="kartu-hero ' + (G.hero === h ? 'aktif' : '') + '" data-h="' + h + '"><img src="' + BASE + h + '-diam.webp" alt=""><b>' + HERO_NAMA[h] + '</b></button>').join('');
   document.querySelectorAll('.kartu-hero').forEach((b) => { b.onclick = () => { G.hero = b.dataset.h; Au.sfx('klik'); simpanProg(); renderMenu(); }; });
   const lanjut = [1, 2, 3, 4, 5].find((i) => terbuka(i) && !(p.stages[i] && p.stages[i].selesai)); G.lanjut = lanjut || 1;
@@ -447,7 +515,7 @@ function buatPemilih(idx) {
   return () => { if (!antrian.length) antrian = grup ? ambilGrup() : ambilAcak(); return antrian.shift(); };
 }
 async function mulaiStage(id) {
-  Au.init(); const st = STAGES[id - 1]; G.stageId = id;
+  Au.init(); vsBersihkan(); const st = STAGES[id - 1]; G.stageId = id;
   await muatDaftar(ASET_UMUM.concat([st.bg, st.gem], st.mon, [st.boss.img]), 'Memuat ' + st.nama + '...');
   const w = buatDunia(st), bank = poolStage(st);
   G.run = { st, w, pool: bank, pakai: {}, pakaiGrup: {}, pemilih: [], hero: { x: 120, y: GROUND, vx: 0, vy: 0, tanah: true, hadap: 1, pose: 'diam', t: 0, dx: 0, kebal: 0, atk: 0, luka: 0, menang: 0 },
@@ -469,6 +537,7 @@ const KEY = { kiri: false, kanan: false };
 let lompatMinta = false;
 document.addEventListener('keydown', (e) => {
   if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; Au.init(); const c = e.code;
+  if (G.mode === 'versus') { const mv = /^(Digit|Numpad)([1-4])$/.exec(c); if (mv) vsJawabSaya(parseInt(mv[2], 10) - 1); return; }
   if (G.mode === 'quiz') { const m = /^(Digit|Numpad)([1-4])$/.exec(c); if (m) pilihOpsi(parseInt(m[2], 10) - 1); else if (c === 'KeyA' || c === 'KeyB' || c === 'KeyC' || c === 'KeyD') { /* huruf dipakai oleh gerak; abaikan */ } else if ((c === 'Enter' || c === 'Space') && !$('q-bahas').hidden) { e.preventDefault(); $('q-lanjut').click(); } return; }
   if (c === 'ArrowLeft' || c === 'KeyA') KEY.kiri = true; else if (c === 'ArrowRight' || c === 'KeyD') KEY.kanan = true;
   else if (c === 'Space' || c === 'ArrowUp' || c === 'KeyW') { e.preventDefault(); lompatMinta = true; }
@@ -632,7 +701,7 @@ function gambar() {
   R.teks.forEach((t) => { cx.globalAlpha = Math.max(0, 1 - t.u / 1.1); cx.font = '900 28px sans-serif'; cx.textAlign = 'center'; cx.lineWidth = 5; cx.strokeStyle = '#000'; cx.strokeText(t.t, t.x, t.y - t.u * 60); cx.fillStyle = t.w; cx.fillText(t.t, t.x, t.y - t.u * 60); cx.globalAlpha = 1; });
   cx.restore(); cx.restore();
 }
-function loop(t) { requestAnimationFrame(loop); const dt = Math.min(0.033, (t - lastT) / 1000 || 0); lastT = t; if (G.run && !$('stage').hidden) { perbarui(dt); gambar(); } }
+function loop(t) { requestAnimationFrame(loop); const dt = Math.min(0.033, (t - lastT) / 1000 || 0); lastT = t; if (G.vs && V && !$('stage').hidden) { perbaruiVs(dt); gambarVs(); return; } if (G.run && !$('stage').hidden) { perbarui(dt); gambar(); } }
 function fit() {
   const iw = innerWidth, ih = innerHeight, A = Math.min(2.2, Math.max(1.45, iw / ih)); W = Math.round(H * A); const cssH = Math.min(ih, iw / A), cssW = cssH * A, s = $('stage'); s.style.width = cssW + 'px'; s.style.height = cssH + 'px';
   const dpr = Math.min(2, (window.devicePixelRatio || 1) * cssW / W); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); document.documentElement.style.setProperty('--u', (cssH / 540) + 'px');
@@ -673,6 +742,264 @@ function terapkanTemaMapel() {
   STAGES.forEach(function (st, i) { st.nama = nm[i]; });
   SUB[G.grade] = nm.map(function () { return NAMA_MAPEL[MAPEL] + ' · Kelas ' + G.kelas; });
 }
+// ===================== BATTLE 1 LAWAN 1 =====================
+// Online real-time lewat Supabase Realtime (broadcast + presence). Satu pemain menjadi host yang memegang kunci jawaban,
+// menghitung skor, dan memimpin putaran. Mode Komputer memakai logika yang sama tanpa koneksi real-time.
+const VS_RONDE = 10, VS_HP = 100;
+let V = null;
+const vsCepat = () => !!window.__vsCepat;
+const vsJeda = () => (vsCepat() ? 250 : 3300);
+function kodeAcak() { const h = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += h[Math.floor(Math.random() * h.length)]; return s; }
+function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (((h << 5) + h) + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36).toUpperCase(); }
+function heroDari(hero, pose) { const n = hero + '-' + pose; if (IMG[n]) return n; return hero + '-' + (({ lari2: 'lari', luka: 'diam' })[pose] || 'diam'); }
+function lStatus(teks, kode) { $('l-status').hidden = !teks; $('l-teks').textContent = teks || ''; const k = $('l-kode-besar'); k.hidden = !kode; k.textContent = kode || ''; }
+function vsBersihkan() {
+  if (V) { try { clearTimeout(V.timer); clearTimeout(V.timerCom); clearTimeout(V.tunggu); clearTimeout(V.timerSiap); clearTimeout(V.timerLobi); clearInterval(V.hello); if (V.ch) sb.removeChannel(V.ch); if (V.lobi) sb.removeChannel(V.lobi); } catch (e) {} }
+  V = null; G.vs = false; const st = $('stage'); if (st) st.classList.remove('vsmode');
+  ['vs-hud', 'vs-quiz', 'vs-toast', 'vs-keluar'].forEach((id) => { $(id).hidden = true; }); $('ov-hasil').hidden = true;
+}
+function vsBukaLobi() { vsBersihkan(); lStatus(null); $('l-sub').textContent = (MODE_DB ? NAMA_MAPEL[MAPEL] : 'TKA SD') + ' · Kelas ' + G.kelas; tampil('lobi'); }
+function vsKanal(nama) { return sb.channel(nama, { config: { broadcast: { self: false, ack: false }, presence: { key: G.uid } } }); }
+function vsLangganan(c, siap, gagal) {
+  let ok = false; const timer = setTimeout(() => { if (!ok) gagal(); }, vsCepat() ? 2500 : 10000);
+  c.subscribe((st) => {
+    if (st === 'SUBSCRIBED') { if (ok) return; ok = true; clearTimeout(timer); siap(); }
+    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') { if (!ok) { ok = true; clearTimeout(timer); gagal(); } }
+  });
+}
+function vsGagalKoneksi() { vsBersihkan(); lStatus('Koneksi real-time tidak tersedia (jaringan mungkin memblokirnya). Coba lagi, atau pilih Latihan melawan Komputer.'); }
+function vsKirim(p) { if (V && V.mode === 'online' && V.ch) { try { V.ch.send({ type: 'broadcast', event: 'p', payload: p }); } catch (e) {} } }
+function vsCari() {
+  Au.init(); vsBersihkan();
+  const c = vsKanal('tkahero-lobi-k' + G.kelas + '-' + (MODE_DB ? MAPEL : 'tka')); V = { fase: 'cari', mode: 'online', lobi: c };
+  lStatus('Mencari lawan di Kelas ' + G.kelas + '... Menunggu siswa lain yang juga menekan "Cari Lawan Acak".');
+  // Pemain yang lebih dulu mencari menjadi host dan MENAWARKAN ruangan; ia tetap di lobi sampai tawarannya diterima.
+  c.on('broadcast', { event: 'p' }, (m) => {
+    const q = m.payload; if (!q || q.e !== 'tawar' || q.ke !== G.uid || !V || V.fase !== 'cari') return;
+    V.fase = 'masuk'; vsMasukRuangan(q.kode, 'tamu', { id: q.id, nama: q.nama, hero: q.hero });
+  });
+  c.on('presence', { event: 'sync' }, () => {
+    if (!V || V.fase !== 'cari') return;
+    const st = c.presenceState(), daftar = [];
+    Object.keys(st).forEach((k) => { const m = st[k] && st[k][0]; if (m) daftar.push({ id: k, nama: m.nama, hero: m.hero, t: m.t }); });
+    daftar.sort((a, b) => (a.t - b.t) || (a.id < b.id ? -1 : 1));
+    const i = daftar.findIndex((d) => d.id === G.uid); if (i < 0 || i % 2 !== 0) return;
+    const pasang = daftar[i + 1]; if (!pasang) return;
+    const kode = hashStr(G.uid + pasang.id).slice(0, 5);
+    vsMasukRuangan(kode, 'host', pasang, true);
+    const tawar = () => { try { c.send({ type: 'broadcast', event: 'p', payload: { e: 'tawar', ke: pasang.id, kode, id: G.uid, nama: G.nama, hero: G.hero } }); } catch (e) {} };
+    tawar(); const iv = setInterval(() => { if (!V || V.lobi !== c || V.mulai) { clearInterval(iv); return; } tawar(); }, 700);
+    V.timerLobi = setTimeout(() => { clearInterval(iv); if (V && V.lobi === c) { try { sb.removeChannel(c); } catch (e) {} V.lobi = null; } }, 12000);
+  });
+  vsLangganan(c, () => { c.track({ nama: G.nama, hero: G.hero, t: Date.now() }); }, vsGagalKoneksi);
+}
+function vsBuat() { Au.init(); vsBersihkan(); vsMasukRuangan(kodeAcak(), 'host', null); }
+function vsGabung(kode) {
+  Au.init(); kode = String(kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (kode.length !== 4) { lStatus('Masukkan kode ruangan 4 huruf atau angka.'); return; }
+  vsBersihkan(); vsMasukRuangan(kode, 'tamu', null);
+}
+function vsMasukRuangan(kode, peran, lawan, simpanLobi) {
+  const lobi = V && V.lobi; if (lobi && !simpanLobi) { try { sb.removeChannel(lobi); } catch (e) {} }
+  const ch = vsKanal('tkahero-room-' + kode);
+  V = { fase: 'ruang', mode: 'online', kode, peran, ch, mulai: false, lobi: simpanLobi ? lobi : null, lawan: lawan ? { id: lawan.id, nama: lawan.nama, hero: lawan.hero } : null };
+  ch.on('broadcast', { event: 'p' }, (m) => { try { vsTerima(m.payload); } catch (e) { console.warn('battle:', e); } });
+  ch.on('presence', { event: 'leave' }, () => {
+    const vv = V; if (!vv || vv.ch !== ch || !vv.mulai || vv.selesai || !vv.lawan) return;
+    setTimeout(() => { if (V !== vv || vv.selesai) return; const st = ch.presenceState(); if (!st[vv.lawan.id]) vsLawanKeluar(); }, vsCepat() ? 600 : 4000);
+  });
+  lStatus(peran === 'host' ? (lawan ? 'Lawan ditemukan: ' + lawan.nama + '. Menyiapkan arena...' : 'Ruangan dibuat. Menunggu temanmu bergabung dengan kode ini:') : 'Masuk ke ruangan...', peran === 'host' && !lawan ? kode : '');
+  vsLangganan(ch, () => {
+    ch.track({ nama: G.nama, hero: G.hero, peran });
+    if (peran === 'tamu') {
+      const kirim = () => vsKirim({ e: 'hello', id: G.uid, nama: G.nama, hero: G.hero }); kirim(); V.hello = setInterval(kirim, 1000);
+      V.tunggu = setTimeout(() => { if (V && !V.mulai) { vsBersihkan(); lStatus('Ruangan tidak ditemukan atau temanmu belum siap. Periksa kodenya lalu coba lagi.'); } }, vsCepat() ? 2500 : 9000);
+    }
+  }, vsGagalKoneksi);
+}
+function vsMulaiKomputer(level) {
+  Au.init(); vsBersihkan();
+  V = { fase: 'ruang', mode: 'komputer', peran: 'host', level, mulai: false, lawan: { id: 'com', nama: ({ mudah: 'Robo Mudah', sedang: 'Robo Sedang', sulit: 'Robo Sulit' })[level], hero: G.hero === 'cowok' ? 'cewek' : 'cowok' } };
+  vsSiapkan();
+}
+function vsPilihSoal() {
+  const lihat = {}, acak = G.bank.filter((q) => q.active !== false).sort(() => Math.random() - 0.5), pilih = [];
+  for (const q of acak) { if (lihat[q.question]) continue; lihat[q.question] = 1; pilih.push(q); if (pilih.length === VS_RONDE) break; }
+  pilih.sort((a, b) => (URUT[a.difficulty] || 0) - (URUT[b.difficulty] || 0));
+  return pilih.map((q) => ({ question: q.question, options: q.options, correct_index: q.correct_index, explanation: q.explanation, passage: q.passage || '', points: q.points || 10 }));
+}
+function vsPaketMulai() { return { e: 'mulai', host: { id: G.uid, nama: G.nama, hero: G.hero }, soal: V.soal.map((q) => ({ question: q.question, options: q.options, passage: q.passage, points: q.points })), bg: V.bgN }; }
+async function vsSiapkan() {
+  V.soal = vsPilihSoal(); V.bgN = 1 + Math.floor(Math.random() * 5); V.durasiDasar = 25000;
+  if (V.mode === 'online') vsKirim(vsPaketMulai());
+  await vsMasuk(); if (!V) return;
+  V.hostSiap = true; V.timerSiap = setTimeout(() => { if (V && V.fase === 'siap') { V.tamuSiap = true; vsCobaMulai(); } }, 15000); vsCobaMulai();
+}
+function vsCobaMulai() { if (V && V.peran === 'host' && V.fase === 'siap' && V.hostSiap && (V.mode === 'komputer' || V.tamuSiap) && !V.dimulai) { V.dimulai = true; setTimeout(() => { if (V && V.fase === 'siap') vsMulaiRonde(); }, vsCepat() ? 300 : 1500); } }
+async function vsMasuk() {
+  clearInterval(V.hello); clearTimeout(V.tunggu); const v = V;
+  await muatDaftar(ASET_UMUM.concat(['bg' + v.bgN]), 'Menyiapkan arena...'); if (V !== v) return;
+  if (V.lobi) { try { sb.removeChannel(V.lobi); } catch (e) {} V.lobi = null; }
+  V.mulai = true; V.fase = 'siap'; V.r = 0; V.hp = { h: VS_HP, g: VS_HP }; V.poin = { h: 0, g: 0 }; V.benar = { h: 0, g: 0 };
+  V.anim = { aku: { dx: 0, pose: 'diam', t: 0 }, lawan: { dx: 0, pose: 'diam', t: 0 } }; V.teks = [];
+  G.vs = true; G.mode = 'versus'; lStatus(null); tampil('stage'); $('stage').classList.add('vsmode'); fit(); $('ov-hasil').hidden = true;
+  ['vs-hud', 'vs-keluar'].forEach((id) => { $(id).hidden = false; }); $('vs-quiz').hidden = true; vsHud(); Au.main('bertarung');
+  lastT = performance.now(); if (!loopJalan) { loopJalan = true; requestAnimationFrame(loop); }
+  vsToast('⚔ ' + G.nama + ' vs ' + V.lawan.nama, 1600);
+  if (V.peran === 'tamu') vsKirim({ e: 'siap' });
+}
+function vsTerima(p) {
+  if (!V || !p) return;
+  switch (p.e) {
+    case 'hello':
+      if (V.peran !== 'host') break;
+      if (!V.mulai && !V.menyiapkan && V.fase === 'ruang') { V.menyiapkan = true; V.lawan = { id: p.id, nama: p.nama, hero: p.hero }; lStatus('Lawan bergabung: ' + p.nama + '. Menyiapkan arena...'); vsSiapkan(); }
+      else if (V.mulai && V.lawan && V.lawan.id === p.id && V.soal) { vsKirim(vsPaketMulai()); }
+      break;
+    case 'mulai':
+      if (V.peran === 'tamu' && !V.diterima) { V.diterima = true; V.lawan = p.host; V.soal = p.soal; V.bgN = p.bg; V.durasiDasar = 25000; vsMasuk(); }
+      break;
+    case 'siap': if (V.peran === 'host') { V.tamuSiap = true; vsCobaMulai(); } break;
+    case 'ronde':
+      if (V.peran === 'tamu' && V.mulai && !V.selesai) { V.r = p.r; V.fase = 'tanya'; V.terjawab = false; V.t0 = performance.now(); V.durasi = p.dur || 25000; vsTampilSoal(); }
+      break;
+    case 'jawab':
+      if (V.peran === 'host' && V.fase === 'tanya' && p.r === V.r && !V.jawab.g) { V.jawab.g = { i: p.i, ms: Math.max(0, Math.min(+p.ms || 0, V.durasi)) }; vsCekSelesai(); }
+      break;
+    case 'hasil': if (V.peran === 'tamu' && V.mulai && !V.selesai) vsTerapkanHasil(p); break;
+    case 'akhir': if (V.peran === 'tamu' && V.mulai) vsAkhir(p, false); break;
+    case 'keluar': vsLawanKeluar(); break;
+  }
+}
+function vsMulaiRonde() {
+  V.r++; V.fase = 'tanya'; V.jawab = { h: null, g: null }; V.selesaiRonde = false; V.terjawab = false; V.t0 = performance.now();
+  const q = V.soal[V.r - 1]; V.durasi = q.passage ? 45000 : V.durasiDasar;
+  vsKirim({ e: 'ronde', r: V.r, dur: V.durasi }); vsTampilSoal();
+  V.timer = setTimeout(vsSelesaikanRonde, V.durasi + 1500);
+  if (V.mode === 'komputer') vsKomputerJawab();
+}
+function vsKomputerJawab() {
+  const L = ({ mudah: [0.5, 8000, 18000], sedang: [0.72, 5000, 13000], sulit: [0.9, 3000, 9000] })[V.level], q = V.soal[V.r - 1];
+  let ms = L[1] + Math.random() * (L[2] - L[1]); if (q.passage) ms += 8000; ms = Math.min(ms, V.durasi - 800); if (vsCepat()) ms = 200;
+  let benar = Math.random() < L[0]; if (window.__vsCom) benar = window.__vsCom === 'benar';
+  let i = q.correct_index; if (!benar) { const lain = q.options.map((o, k) => k).filter((k) => k !== q.correct_index); i = lain[Math.floor(Math.random() * lain.length)]; }
+  const r = V.r; V.timerCom = setTimeout(() => { if (V && V.r === r && V.jawab && !V.jawab.g && !V.selesaiRonde) { V.jawab.g = { i, ms: Math.round(ms) }; vsCekSelesai(); } }, ms);
+}
+function vsTampilSoal() {
+  const q = V.soal[V.r - 1];
+  $('vs-quiz').hidden = false; $('vs-q-info').textContent = 'Ronde ' + V.r + ' dari ' + VS_RONDE; $('vs-q-bahas').hidden = true; $('vs-q-status').textContent = 'Jawab secepat dan setepat mungkin!';
+  const bc = $('vs-q-bacaan'); if (q.passage) { bc.hidden = false; bc.textContent = q.passage; bc.scrollTop = 0; } else bc.hidden = true; $('vs-quiz').classList.toggle('dua', !!q.passage);
+  $('vs-q-tanya').textContent = q.question;
+  $('vs-q-opsi').innerHTML = q.options.map((o, i) => '<button class="opsi" data-i="' + i + '"><span class="huruf">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>').join('');
+  document.querySelectorAll('#vs-q-opsi .opsi').forEach((b) => { b.onclick = () => vsJawabSaya(parseInt(b.dataset.i, 10)); });
+  $('vs-quiz').scrollTop = 0; vsHud();
+}
+function vsJawabSaya(i) {
+  if (!V || V.fase !== 'tanya' || V.terjawab) return; const q = V.soal[V.r - 1]; if (!(i >= 0 && i < q.options.length)) return;
+  const ms = Math.round(performance.now() - V.t0); if (ms > V.durasi + 300) return;
+  V.terjawab = true; V.pilihan = i;
+  document.querySelectorAll('#vs-q-opsi .opsi').forEach((b) => { b.disabled = true; if (parseInt(b.dataset.i, 10) === i) b.style.borderColor = '#2b6cb0'; });
+  $('vs-q-status').textContent = 'Jawabanmu terkirim. Menunggu lawan...'; Au.sfx('klik');
+  const m = Math.min(ms, V.durasi);
+  if (V.peran === 'host') { V.jawab.h = { i, ms: m }; vsCekSelesai(); } else vsKirim({ e: 'jawab', r: V.r, i, ms: m });
+}
+function vsCekSelesai() { if (V && V.jawab && V.jawab.h && V.jawab.g) vsSelesaikanRonde(); }
+function vsSelesaikanRonde() {
+  if (!V || V.selesaiRonde || V.fase !== 'tanya') return; V.selesaiRonde = true; clearTimeout(V.timer); clearTimeout(V.timerCom);
+  const q = V.soal[V.r - 1], ci = q.correct_index;
+  const hitung = (j) => { if (!j) return { ans: -1, benar: false, dmg: 0, ms: null, pt: 0 }; const b = j.i === ci, bonus = b ? Math.round(10 * Math.max(0, 1 - j.ms / V.durasi)) : 0; return { ans: j.i, benar: b, dmg: b ? 12 + bonus : 0, ms: j.ms, pt: b ? q.points + bonus : 0 }; };
+  const h = hitung(V.jawab.h), gg = hitung(V.jawab.g);
+  const hp = { h: Math.max(0, V.hp.h - gg.dmg), g: Math.max(0, V.hp.g - h.dmg) }, poin = { h: V.poin.h + h.pt, g: V.poin.g + gg.pt };
+  const akhir = V.r >= VS_RONDE || hp.h <= 0 || hp.g <= 0;
+  const pesan = { e: 'hasil', r: V.r, ci, ex: q.explanation || '', h, g: gg, hp, poin, akhir };
+  vsKirim(pesan); vsTerapkanHasil(pesan);
+}
+function vsTerapkanHasil(p) {
+  if (!V) return; clearTimeout(V.timer); V.fase = 'hasil'; V.hp = p.hp; V.poin = p.poin;
+  const aku = V.peran === 'host' ? 'h' : 'g', lw = aku === 'h' ? 'g' : 'h', sa = p[aku], sl = p[lw], q = V.soal[p.r - 1]; q.correct_index = p.ci; q.explanation = p.ex;
+  if (sa.benar) V.benar[aku]++; if (sl.benar) V.benar[lw]++;
+  document.querySelectorAll('#vs-q-opsi .opsi').forEach((b) => { b.disabled = true; const k = parseInt(b.dataset.i, 10); b.style.borderColor = ''; if (k === p.ci) b.classList.add('benar'); else if (k === sa.ans) b.classList.add('salah'); });
+  const bh = $('vs-q-bahas'); bh.hidden = false; bh.className = sa.benar ? 'ok' : '';
+  bh.innerHTML = '<b>' + (sa.benar ? '✅ Benar! +' + sa.pt + ' poin' : (sa.ans < 0 ? '⌛ Waktu habis.' : '❌ Belum tepat.')) + '</b>Jawaban benar: ' + 'ABCD'[p.ci] + '. ' + esc(q.options[p.ci]) + '. ' + esc(p.ex || '') + ' <i>(Lawan: ' + (sl.benar ? 'benar' : (sl.ans < 0 ? 'tidak menjawab' : 'salah')) + '.)</i>';
+  $('vs-q-status').textContent = '';
+  V.anim.aku = { dx: 0, pose: sa.dmg > 0 ? 'serang' : (sl.dmg > 0 ? 'luka' : 'diam'), t: sa.dmg > 0 || sl.dmg > 0 ? 0.7 : 0, serang: sa.dmg > 0 };
+  V.anim.lawan = { dx: 0, pose: sl.dmg > 0 ? 'serang' : (sa.dmg > 0 ? 'luka' : 'diam'), t: sa.dmg > 0 || sl.dmg > 0 ? 0.7 : 0, serang: sl.dmg > 0 };
+  const xa = W * 0.27, xl = W * 0.73;
+  if (sl.dmg > 0) V.teks.push({ x: xa, y: GROUND - 150, t: '-' + sl.dmg, w: '#ff6b78', u: 0 });
+  if (sa.dmg > 0) V.teks.push({ x: xl, y: GROUND - 150, t: '-' + sa.dmg, w: '#ffd84d', u: 0 });
+  Au.sfx(sa.benar ? 'benar' : 'salah'); if (sa.dmg > 0 || sl.dmg > 0) setTimeout(() => Au.sfx('kena'), 300);
+  vsHud();
+  if (V.peran === 'host') V.timer = setTimeout(() => { if (!V || V.selesai) return; if (p.akhir) vsAkhirHost(); else vsMulaiRonde(); }, vsJeda());
+}
+function vsAkhirHost() {
+  const hh = V.hp, pp = V.poin, pem = hh.h > hh.g ? 'h' : (hh.h < hh.g ? 'g' : (pp.h > pp.g ? 'h' : (pp.h < pp.g ? 'g' : 'seri')));
+  const pesan = { e: 'akhir', pemenang: pem, hp: hh, poin: pp }; vsKirim(pesan); vsAkhir(pesan, false);
+}
+function vsLawanKeluar() {
+  if (!V || !V.mulai || V.selesai) return; const aku = V.peran === 'host' ? 'h' : 'g';
+  vsAkhir({ pemenang: aku, hp: V.hp, poin: V.poin }, true);
+}
+function vsAkhir(p, karenaKeluar) {
+  if (!V || V.selesai) return; V.selesai = true; V.fase = 'selesai'; clearTimeout(V.timer); clearTimeout(V.timerCom);
+  const aku = V.peran === 'host' ? 'h' : 'g', lw = aku === 'h' ? 'g' : 'h', hasil = p.pemenang === 'seri' ? 'seri' : (p.pemenang === aku ? 'menang' : 'kalah');
+  V.hasil = hasil; vsHadiah(hasil, p.poin[aku]); Au.main(null); Au.sfx(hasil === 'menang' ? 'menang' : (hasil === 'seri' ? 'koin' : 'salah'));
+  const judul = hasil === 'menang' ? '🏆 Kamu Menang!' : (hasil === 'seri' ? '🤝 Seri!' : '💪 Belum Menang, Semangat!'), koin = hasil === 'menang' ? 20 : 8;
+  const h = '<h2>' + judul + '</h2>' + (karenaKeluar ? '<p>Lawan keluar dari pertandingan.</p>' : '') +
+    '<div class="grid-stat"><div>❤ ' + esc(G.nama) + ': <b>' + p.hp[aku] + '</b></div><div>❤ ' + esc(V.lawan.nama) + ': <b>' + p.hp[lw] + '</b></div><div>⭐ Poinmu: <b>' + p.poin[aku] + '</b></div><div>⭐ Poin lawan: <b>' + p.poin[lw] + '</b></div><div>✅ Benarmu: <b>' + V.benar[aku] + '</b></div><div>🪙 Koin: <b>+' + koin + '</b></div></div>' +
+    '<div class="tombol"><button class="btn-emas" id="v-ulang">⚔ Main Lagi</button><button class="btn-abu" id="v-menu">🏠 Menu</button></div>';
+  $('hasil-isi').innerHTML = h; $('ov-hasil').hidden = false; $('vs-quiz').hidden = true; $('vs-keluar').hidden = true;
+  const mode = V.mode, level = V.level;
+  $('v-ulang').onclick = () => { if (mode === 'komputer') vsMulaiKomputer(level); else vsBukaLobi(); };
+  $('v-menu').onclick = () => { vsBersihkan(); tampil('menu'); };
+}
+function vsHadiah(hasil, poinSaya) {
+  const pb = G.prog.battle || (G.prog.battle = { menang: 0, kalah: 0, seri: 0, komputer: 0 });
+  if (V.mode === 'online') pb[hasil === 'menang' ? 'menang' : (hasil === 'kalah' ? 'kalah' : 'seri')]++; else if (hasil === 'menang') pb.komputer++;
+  G.prog.koin += hasil === 'menang' ? 20 : 8; G.prog.xp += poinSaya || 0; simpanProg();
+  if (V.mode === 'online') simpanSkorBattle();
+}
+async function simpanSkorBattle() {
+  const pb = G.prog.battle;
+  try { await sb.from('skor_game').insert({ id_siswa: G.uid, nama: G.nama, mapel: MODE_DB ? MAPEL : 'tka-hero', tingkat: G.kelas, game: 'tka-hero-battle', nilai: pb.menang, waktu_detik: null, langkah: pb.menang + pb.kalah + pb.seri }); }
+  catch (e) { console.warn('Gagal menyimpan skor battle:', e); }
+}
+function vsKeluar(tanya) {
+  if (!V) return; if (tanya && V.mulai && !V.selesai && !confirm('Keluar dari battle? Kamu dianggap kalah.')) return;
+  if (V.mode === 'online' && V.mulai && !V.selesai) vsKirim({ e: 'keluar' });
+  vsBersihkan(); tampil('lobi');
+}
+function vsHud() {
+  if (!V || !V.hp) return; const a = V.peran === 'host' ? 'h' : 'g', l = a === 'h' ? 'g' : 'h';
+  $('vs-n1').textContent = G.nama; $('vs-n2').textContent = V.lawan ? V.lawan.nama : ''; $('vs-hp1').style.width = V.hp[a] + '%'; $('vs-hp2').style.width = V.hp[l] + '%';
+  $('vs-p1').textContent = '❤ ' + V.hp[a] + ' · ⭐ ' + V.poin[a]; $('vs-p2').textContent = '❤ ' + V.hp[l] + ' · ⭐ ' + V.poin[l]; $('vs-ronde').textContent = 'Ronde ' + Math.max(1, V.r) + '/' + VS_RONDE;
+}
+function vsToast(t, ms) { const e = $('vs-toast'); e.textContent = t; e.hidden = false; clearTimeout(vsToast.t); vsToast.t = setTimeout(() => { e.hidden = true; }, ms || 1400); }
+function perbaruiVs(dt) {
+  const v = V; if (!v || !v.anim) return;
+  ['aku', 'lawan'].forEach((k) => { const a = v.anim[k]; if (a.t > 0) { a.t -= dt; const maju = a.serang ? Math.sin(Math.max(0, 1 - a.t / 0.7) * Math.PI) * 170 : 0; a.dx = (k === 'aku' ? 1 : -1) * maju; if (a.t <= 0) { a.pose = 'diam'; a.dx = 0; a.serang = false; } } });
+  v.teks.forEach((t) => { t.u += dt; }); v.teks = v.teks.filter((t) => t.u < 1.2);
+  const w = $('vs-waktu');
+  if (v.fase === 'tanya') {
+    const sisa = Math.max(0, v.durasi - (performance.now() - v.t0)); w.textContent = Math.ceil(sisa / 1000); w.classList.toggle('genting', sisa < 6000);
+    if (sisa <= 0 && !v.terjawab) { v.terjawab = true; document.querySelectorAll('#vs-q-opsi .opsi').forEach((b) => { b.disabled = true; }); $('vs-q-status').textContent = '⌛ Waktu habis. Menunggu hasil...'; }
+  } else { w.textContent = '–'; w.classList.remove('genting'); }
+}
+function gambarVs() {
+  const v = V; if (!v || !v.anim) return; cx.clearRect(0, 0, W, H); cx.fillStyle = '#061a30'; cx.fillRect(0, 0, W, H);
+  const baca = !!(v.soal && v.r > 0 && v.soal[v.r - 1] && v.soal[v.r - 1].passage), sk = baca ? 0.7 : 1;
+  cx.save(); cx.translate(0, baca ? -272 : -215); gambarLatar({ st: { bg: 'bg' + v.bgN }, cam: 0 });
+  const xa = W * 0.27, xl = W * 0.73, a = v.anim.aku, l = v.anim.lawan, heroL = v.lawan ? v.lawan.hero : 'cewek', tinggi = (po) => (po === 'luka' ? 108 : (po === 'serang' ? 140 : 150)) * sk;
+  bayangan(xa, GROUND, 34); gambarSprite(heroDari(G.hero, a.pose), xa + a.dx, GROUND, tinggi(a.pose), false);
+  bayangan(xl, GROUND, 34); gambarSprite(heroDari(heroL, l.pose), xl + l.dx, GROUND, tinggi(l.pose), true);
+  v.teks.forEach((t) => { cx.globalAlpha = Math.max(0, 1 - t.u / 1.2); cx.font = '900 34px sans-serif'; cx.textAlign = 'center'; cx.lineWidth = 6; cx.strokeStyle = '#000'; cx.strokeText(t.t, t.x, t.y - t.u * 60); cx.fillStyle = t.w; cx.fillText(t.t, t.x, t.y - t.u * 60); cx.globalAlpha = 1; });
+  cx.restore();
+}
+$('m-battle').onclick = () => { Au.init(); Au.sfx('klik'); vsBukaLobi(); };
+$('l-kembali').onclick = () => { vsBersihkan(); tampil('menu'); };
+$('l-cari').onclick = vsCari; $('l-buat').onclick = vsBuat; $('l-gabung').onclick = () => vsGabung($('l-kode').value);
+document.querySelectorAll('.l-com').forEach((b) => { b.onclick = () => vsMulaiKomputer(b.dataset.l); });
+$('l-batal').onclick = () => { vsBersihkan(); lStatus(null); };
+$('vs-keluar').onclick = () => vsKeluar(true);
 function pesanFatal(t) { $('mem-isi').hidden = false; $('mem-teks').textContent = t; document.querySelector('#mem-bar').hidden = true; const b = document.createElement('button'); b.className = 'btn-emas'; b.textContent = 'Kembali'; b.onclick = () => { window.location.href = 'mapel.html'; }; $('mem-isi').appendChild(b); }
 
 // ===================== INISIALISASI =====================
@@ -701,7 +1028,7 @@ async function init() {
   G.siap = true; fit(); tampil('menu');
   const st = parseInt(PARAM.get('stage'), 10); if (G.admin && st >= 1 && st <= 5) mulaiStage(st);
 }
-window.__hero = { G, KEY, STAGES, mulaiStage, pilihOpsi, aksiSerang, aksiBuka, selesaiStage, tampilSoal, Au, jeda, setLompat: () => { lompatMinta = true; } };
+window.__hero = { vs: () => V, vsJawab: (i) => vsJawabSaya(i), G, KEY, STAGES, mulaiStage, pilihOpsi, aksiSerang, aksiBuka, selesaiStage, tampilSoal, Au, jeda, setLompat: () => { lompatMinta = true; } };
 init();
 </script>
 <script>mulaiAplikasi();</script>

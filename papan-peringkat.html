@@ -132,6 +132,7 @@
     <button class="tab-btn" data-game="race-car">🏎️ Race Car</button>
     <button class="tab-btn" data-game="perang-angka">⚔️ Perang Angka</button>
     <button class="tab-btn" data-game="tka-hero">🛡️ TKA Hero</button>
+    <button class="tab-btn" data-game="tka-hero-battle">⚔️ TKA Battle</button>
     <button class="tab-btn" data-game="total">🏆 Total</button>
   </div>
 
@@ -229,8 +230,9 @@ async function muatData() {
       else if (gameAktif === 'race-car') detail = 'Kelas ' + row.tingkat + ' · ' + (NAMA_MAPEL[row.mapel] || row.mapel || '-') + ' · ' + (row.waktu_detik || '-') + ' detik';
       else if (gameAktif === 'perang-angka') detail = 'Kelas ' + row.tingkat + ' · ' + (row.waktu_detik || '-') + ' detik';
       else if (gameAktif === 'tka-hero') detail = 'Kelas ' + row.tingkat + ' · ' + (row.langkah || 0) + ' dari 5 stage';
+      else if (gameAktif === 'tka-hero-battle') detail = 'Kelas ' + row.tingkat + ' · ' + (row.langkah || 0) + ' pertandingan';
       else detail = 'Kelas ' + row.tingkat + ' · ' + (row.jumlahStage || 1) + ' stage';
-      const satuan = (gameAktif === 'petualangan-matematika' || gameAktif === 'petualangan-bindo') ? ' ⭐' : ((gameAktif === 'race-car' || gameAktif === 'perang-angka' || gameAktif === 'tka-hero') ? ' poin' : '');
+      const satuan = (gameAktif === 'petualangan-matematika' || gameAktif === 'petualangan-bindo') ? ' ⭐' : ((gameAktif === 'race-car' || gameAktif === 'perang-angka' || gameAktif === 'tka-hero') ? ' poin' : (gameAktif === 'tka-hero-battle' ? ' menang' : ''));
 
       item.innerHTML = `
         <div class="peringkat">${medali}</div>
