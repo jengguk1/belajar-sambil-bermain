@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pak Aji Adventure - Belajar Sambil Bermain</title>
 <link rel="preconnect" href="https://dyxmilgvaymkbzgjtvln.supabase.co" crossorigin>
+<script src="turnamen-konfig.js"></script>
+<script src="turnamen-klien.js"></script>
 <script>
 (function () {
   var KUNCI = 'lib_supabase_v2';
@@ -105,8 +107,9 @@
 <div class="paaP" id="paaSet"><h2>Pengaturan</h2><button class="paaB" id="sMusik"></button><button class="paaB" id="sEfek"></button><button class="paaB paaKembali" style="min-width:200px">Kembali</button></div>
 <div class="paaP" id="paaKuis"><img id="kChar" alt="" style="position:absolute;left:8px;top:6px;height:122px;pointer-events:none"><h2 id="kJudul"></h2><div id="kSoal"></div><div id="kOps"></div><button class="paaK" id="kHint" style="display:none;width:190px;height:40px;font-size:17px">💡 Petunjuk</button><div id="kJwb"></div><div id="kInfo"></div><div id="kPad"></div></div>
 <div class="paaP" id="paaSah"><h2>🐾 Sahabat</h2><p id="sahInfo"></p><div id="sahIsi"></div><button class="paaB paaKembali" style="min-width:200px">Kembali</button></div>
+<div class="paaP" id="paaTurn"><h2 id="tJudul"></h2><p id="tInfo"></p><p id="tPesan" style="color:#ffe08a"></p><button class="paaB" id="tMulai">MULAI BABAK</button><button class="paaB" id="tLobi">Ke Lobi</button></div>
 <div class="paaP" id="paaJeda"><h2>⏸ Jeda</h2><button class="paaB" id="jLanjut">Lanjut</button><button class="paaB" id="jPeta">Ke Peta</button></div>
-<div class="paaP" id="paaHasil"><img id="hChar" alt="" style="position:absolute;left:34px;bottom:8px;height:300px;pointer-events:none"><h1 id="hJudul">Stage Selesai! 🎉</h1><h2 id="hBintang"></h2><p id="hStat"></p><button class="paaB" id="hNext">Stage Berikutnya ▶</button><button class="paaB" id="hUlang">Main Lagi</button><button class="paaB" id="hPeta">Ke Peta</button><button class="paaB" id="hSelesai">Selesai</button></div>
+<div class="paaP" id="paaHasil"><img id="hChar" alt="" style="position:absolute;left:34px;bottom:8px;height:300px;pointer-events:none"><h1 id="hJudul">Stage Selesai! 🎉</h1><h2 id="hBintang"></h2><p id="hStat"></p><p id="hTurn" style="color:#ffe08a;font-size:18px;max-width:520px"></p><button class="paaB" id="hKirim" style="display:none">Kirim Ulang Skor</button><button class="paaB" id="hNext">Stage Berikutnya ▶</button><button class="paaB" id="hUlang">Main Lagi</button><button class="paaB" id="hPeta">Ke Peta</button><button class="paaB" id="hSelesai">Selesai</button></div>
 </div>
 <script type="text/plain" id="kode-app">
 const SUPABASE_URL = "https://dyxmilgvaymkbzgjtvln.supabase.co";
@@ -175,7 +178,7 @@ function catat(key) { DATA.pakai.push(key); if (DATA.pakai.length > 300) DATA.pa
 async function muatPool(m) {
   if (POOL[m]) return POOL[m].length >= 4;
   try {
-    const r = await sb.from('soal').select('pertanyaan, pilihan_a, pilihan_b, pilihan_c, pilihan_d, jawaban_benar, kategori').eq('mapel', m).eq('tingkat', U.kelas).limit(300);
+    const r = TURN ? await Turnamen.soal(sb) : await sb.from('soal').select('pertanyaan, pilihan_a, pilihan_b, pilihan_c, pilihan_d, jawaban_benar, kategori').eq('mapel', m).eq('tingkat', U.kelas).limit(300);
     if (r.error || !Array.isArray(r.data)) return false;
     POOL[m] = r.data.map(x => ({ q: String(x.pertanyaan || '').trim(), o: [x.pilihan_a, x.pilihan_b, x.pilihan_c, x.pilihan_d].map(z => String(z == null ? '' : z).trim()), k: 'ABCD'.indexOf(String(x.jawaban_benar || '').trim().toUpperCase()), w: 0, tr: /mudah/i.test(x.kategori || '') ? 0 : /sulit|hots/i.test(x.kategori || '') ? 2 : 1 }))
       .filter(x => x.q && x.k >= 0 && x.o.every(t => t !== ''));
@@ -222,7 +225,7 @@ async function mulaiStage(n) {
   const perlu = MAP === 'matematika' ? [] : [MAP];
   if (perlu.length) {
     info('Memuat soal...', false);
-    for (const m of perlu) if (!(await muatPool(m))) { info('Soal ' + MAPEL_NAMA[m] + ' untuk kelasmu belum cukup. Hubungi guru.', false); setTimeout(bukaPeta, 3000); return; }
+    for (const m of perlu) if (!(await muatPool(m))) { info('Soal ' + MAPEL_NAMA[m] + ' untuk kelasmu belum cukup. Hubungi guru.', false); setTimeout(TURN ? () => { $('tMulai').disabled = false; tampil('paaTurn'); } : bukaPeta, 3000); return; }
   }
   await muatKartu();
   G = { stage: n, x: 60, y: GY - PH, vy: 0, vx: 0, dj: 0, rocks: [], tip: 4.5, hmax: sah('kura') ? 4 : 3, hati: sah('kura') ? 4 : 3, perisai: sah('kadal') ? 1 : 0, ground: true, face: 1, cp: 60, inv: 0, skor: 0, koin: 0, benar: 0, salah: 0, t: 0, mode: 'main', pos: [0, 0, 0, 0, 0], ambil: {}, bossHp: 3, fase: 0, shake: 0, kunci: false, ketik: '', coba: 0, cam: 0,
@@ -234,7 +237,7 @@ const COINS = koinList();
 function kena() { if (G.inv > 0) return; if (G.perisai > 0) { G.perisai--; G.inv = 1.2; bunyi('lompat'); return; } G.hati--; G.inv = 1.6; G.vy = -420; G.x = Math.max(0, G.x - G.face * 40); bunyi('salah'); if (G.hati <= 0) { G.hati = G.hmax; kembali(); } }
 function kembali() { G.x = G.cp; G.y = GY - PH - 1; G.vy = 0; G.vx = 0; G.inv = 1.2; }
 const LAS = [1500, 2500, 3500, 4400];
-function sah(k) { return DATA.sahabat === k; }
+function sah(k) { return !TURN && DATA.sahabat === k; }
 function laserOn(i) { return ((G.t + i * .7) % 2.6) < 1.5; }
 function update(dt) {
   if (!G || G.mode !== 'main') return;
@@ -322,7 +325,7 @@ function loop(t) { const dt = Math.min(.05, (t - tLalu) / 1000 || 0); tLalu = t;
 
 // ===== KUIS =====
 let KARTU = [], KARTU_PAKAI = [];
-async function muatKartu() { if (KARTU.length) return; try { const r = await sb.from('kartu_pasangan').select('sisi_a, sisi_b').eq('mapel', MAP).eq('tingkat', U.kelas).limit(200); if (r.data && Array.isArray(r.data)) KARTU = r.data.map(x => ({ a: String(x.sisi_a || '').trim(), b: String(x.sisi_b || '').trim() })).filter(x => x.a && x.b && x.a.length < 40 && x.b.length < 40); } catch (e) {} }
+async function muatKartu() { if (TURN || KARTU.length) return; try { const r = await sb.from('kartu_pasangan').select('sisi_a, sisi_b').eq('mapel', MAP).eq('tingkat', U.kelas).limit(200); if (r.data && Array.isArray(r.data)) KARTU = r.data.map(x => ({ a: String(x.sisi_a || '').trim(), b: String(x.sisi_b || '').trim() })).filter(x => x.a && x.b && x.a.length < 40 && x.b.length < 40); } catch (e) {} }
 function acak(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = R(0, i), t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
 function buatKartu() { let sisa = KARTU.filter(x => KARTU_PAKAI.indexOf(x.a) < 0); if (sisa.length < 4) { KARTU_PAKAI = []; sisa = KARTU; } const ps = acak(sisa).slice(0, 4), cards = []; ps.forEach((x, i) => { KARTU_PAKAI.push(x.a); cards.push({ t: x.a, id: i }); cards.push({ t: x.b, id: i }); }); return { tipe: 'c', cards: acak(cards), mapel: MAP }; }
 function buatUrut(slot) { const top = [20, 100, 999, 9999, 99999, 999999][U.kelas - 1], p = ((G.stage - 1) * 8 + slot) / 39, mx = Math.max(10, Math.round(top * (0.4 + 0.6 * p))), st = new Set(); while (st.size < 4) st.add(R(1, mx)); const u = Array.from(st).sort((a, b) => a - b); return { tipe: 'u', nums: acak(u), urut: u, mapel: 'matematika' }; }
@@ -392,14 +395,17 @@ function menang() {
   $('hStat').textContent = 'Skor ' + skor + ' · Koin ' + G.koin + '/100 · Benar ' + G.benar + ' · Salah ' + G.salah + ' · Akurasi ' + akur + '% · Waktu ' + Math.floor(waktu / 60) + ':' + ('0' + waktu % 60).slice(-2) + ' · Medali ' + medali;
   $('hNext').style.display = G.stage < 5 ? 'inline-block' : 'none';
   tampil('paaHasil'); simpan({ skor: skor, koin: G.koin, bintang: bintang, medali: medali, waktu: waktu, stage: G.stage });
+  if (TURN) { ['hNext', 'hUlang', 'hPeta'].forEach(i => { $(i).style.display = 'none'; }); $('hSelesai').textContent = 'Kembali ke Lobi'; $('hSelesai').onclick = keLobiTurnamen; $('hTurn').textContent = 'Menyimpan skor...'; kirimHasilTurnamen('selesai'); }
 }
 async function tulisProgres() {
+  if (TURN) return;
   try {
     let ts = 0, tk = 0, tb = 0, mx = 0; for (const m in DATA.stages) for (const k in DATA.stages[m]) { const v = DATA.stages[m][k]; ts += v.skor; tk += v.koin; tb += v.bintang; mx = Math.max(mx, +k); }
     await sb.from('adventure_progres').upsert({ id_siswa: U.uid, stage_selesai: mx, total_skor: Math.min(ts, 100000), total_koin: Math.min(tk, 5000), total_bintang: Math.min(tb, 15), data: DATA });
   } catch (e) { /* gagal simpan tidak boleh merusak game */ }
 }
 async function simpan(h) {
+  if (TURN) return;
   try {
     const lama = SM()[h.stage]; if (!lama || h.skor > lama.skor) SM()[h.stage] = { skor: h.skor, koin: h.koin, bintang: h.bintang, medali: h.medali };
     await sb.from('adventure_hasil').insert({ id_siswa: U.uid, stage: h.stage, skor: h.skor, koin: h.koin, bintang: h.bintang, medali: h.medali, waktu_detik: h.waktu });
@@ -459,8 +465,53 @@ async function muatGambar() {
   await Promise.all(Object.keys(f).map(async k => { const i = await muatSatu(f[k]); if (i) IMG[k] = i; else IMG.gagal = (IMG.gagal || 0) + 1; }));
   try { const r = await fetch(BASE + 'animasi.json'), j = await r.json(); for (const k in j) ANIM[k] = (await Promise.all((j[k] || []).map(muatSatu))).filter(Boolean); ANIM[k].forEach(i => { i.ani = 1; }); } catch (e) {}
 }
+// ===== MODE TURNAMEN =====
+const TURN = !!(window.Turnamen && Turnamen.aktif());
+let TURN_ST = null, TURN_KIRIM = false;
+const klem = (n, a, b) => Math.max(a, Math.min(b, n));
+function turnSkorMaks() { try { const g = TURNAMEN_KONFIG.cariGame('pak-aji-adventure'); return (g && g.skorMaks) || 2500; } catch (e) { return 2500; } }
+function turnLayar(judul, info, pesanT, teks, aksi) {
+  $('tJudul').textContent = judul; $('tInfo').textContent = info; $('tPesan').textContent = pesanT || '';
+  $('tMulai').textContent = teks; $('tMulai').disabled = false; $('tMulai').onclick = aksi; $('tLobi').style.display = 'none'; tampil('paaTurn');
+}
+async function initTurnamen() {
+  const kode = Turnamen.kode(), sesi = Turnamen.sesi(kode);
+  if (!sesi) { location.replace('turnamen.html?kode=' + encodeURIComponent(kode)); return; }
+  const st = await Turnamen.status(sb);
+  if (!st || st.ok === false) { turnLayar('Turnamen', '', (st && st.pesan) || 'Tidak dapat memuat turnamen.', 'Kembali ke Lobi', () => Turnamen.lobi()); return; }
+  if (st.turnamen && st.turnamen.mapel && st.turnamen.mapel !== MAP) { const u = new URL(location.href); u.searchParams.set('mapel', st.turnamen.mapel); location.replace(u.href); return; }
+  TURN_ST = st; const pe = st.peserta || {};
+  U = { nama: String(pe.nama || sesi.nama || 'Peserta').trim().slice(0, 14), kelas: klem(parseInt(pe.kelas, 10) || 3, 1, 6), uid: 'turnamen', admin: false };
+  $('jPeta').textContent = 'Keluar ke Lobi'; $('jPeta').onclick = keLobiTurnamen; $('tLobi').onclick = () => Turnamen.lobi();
+  $('hKirim').onclick = () => { $('hKirim').style.display = 'none'; $('hTurn').textContent = 'Menyimpan skor...'; kirimHasilTurnamen(G && G.hasilTurn || 'selesai'); };
+  await muatGambar(); requestAnimationFrame(loop); turnAwal();
+}
+function turnAwal() {
+  const st = TURN_ST, b = st.babak || {}, pe = st.peserta || {}, maks = b.maks_percobaan || 1, pakai = st.percobaan_terpakai || 0;
+  let kls = 'Kelas ' + pe.kelas; try { kls = TURNAMEN_KONFIG.namaKelas(pe.kelas) || kls; } catch (e) {}
+  const info = [(b.nama || 'Babak ' + (b.urutan || 1)), kls, U.nama, 'Percobaan ' + Math.min(pakai + 1, maks) + '/' + maks].join(' · ');
+  const judul = '🏆 ' + ((st.turnamen && st.turnamen.nama) || 'Turnamen');
+  if (!st.boleh_main) { turnLayar(judul, info, st.alasan || 'Belum bisa bermain.', 'Kembali ke Lobi', () => Turnamen.lobi()); return; }
+  turnLayar(judul, info, '', 'MULAI BABAK', async () => {
+    $('tMulai').disabled = true; $('tPesan').textContent = '';
+    const r = await Turnamen.mulaiPercobaan(sb);
+    if (!r || !r.ok) { $('tPesan').textContent = (r && r.pesan) || 'Gagal memulai percobaan.'; $('tMulai').disabled = false; return; }
+    TURN_KIRIM = false; await mulaiStage(klem(parseInt(b.stage, 10) || 1, 1, 5));
+  });
+  $('tLobi').style.display = 'inline-block';
+}
+async function kirimHasilTurnamen(jenis) {
+  if (!TURN || TURN_KIRIM || !G || !Turnamen.percobaan) return; TURN_KIRIM = true; G.hasilTurn = jenis;
+  const r = await Turnamen.kirimSkor(sb, { skor: Math.min(Math.round(G.skor), turnSkorMaks()), benar: G.benar, salah: G.salah, waktu: Math.round(G.t), detail: { hasil: jenis, stage: G.stage, kelas: U.kelas } });
+  const el = $('hTurn');
+  if (r && r.ok) { if (el) el.textContent = 'Skor tersimpan. Peringkat sementara: #' + r.peringkat; }
+  else { TURN_KIRIM = false; if (el) el.textContent = (r && r.pesan) || 'Skor belum tersimpan.'; if ($('hKirim')) $('hKirim').style.display = 'inline-block'; }
+  return r;
+}
+async function keLobiTurnamen() { if (TURN && G && Turnamen.percobaan && !TURN_KIRIM && G.mode !== 'selesai') await kirimHasilTurnamen('keluar'); Turnamen.lobi(); }
 async function init() {
   pasangUI(); efekOn = bacaSuara().efek;
+  if (TURN) { await initTurnamen(); return; }
   const ses = await sb.auth.getSession();
   if (!ses.data || !ses.data.session) { location.href = 'index.html'; return; }
   const uid = ses.data.session.user.id;

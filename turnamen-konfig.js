@@ -10,8 +10,8 @@ window.TURNAMEN_KONFIG = {
     { kunci: 'race-car',       nama: 'Race Car',        url: 'race.html',           ikon: 'ikon-game/race-car.webp',       skorMaks: 30000, stageMaks: 1, siap: false },
     { kunci: 'race-berhitung', nama: 'Race Berhitung',  url: 'race-berhitung.html', ikon: 'ikon-game/race-berhitung.webp', skorMaks: 30000, stageMaks: 1, siap: false },
     { kunci: 'perang-angka',   nama: 'Perang Angka',    url: 'perang.html',         ikon: 'ikon-game/perang-angka.webp',   skorMaks: 30000, stageMaks: 1, siap: false },
-    { kunci: 'pak-aji-lari',   nama: 'Pak Aji Lari',    url: 'pak-aji-lari.html',   ikon: 'ikon-game/pak-aji-lari.webp',   skorMaks: 30000, stageMaks: 1, siap: false },
-    { kunci: 'pak-aji-adventure', nama: 'Pak Aji Adventure', url: 'pak-aji-adventure.html', ikon: 'ikon-game/pak-aji-adventure.webp', skorMaks: 30000, stageMaks: 1, siap: false }
+    { kunci: 'pak-aji-lari',   nama: 'Pak Aji Lari',    url: 'pak-aji-lari.html',   ikon: 'ikon-game/pak-aji-lari.webp',   skorMaks: 3500, stageMaks: 1, siap: true },
+    { kunci: 'pak-aji-adventure', nama: 'Pak Aji Adventure', url: 'pak-aji-adventure.html', ikon: 'ikon-game/pak-aji-adventure.webp', skorMaks: 2500, stageMaks: 5, siap: true }
   ],
   mapel: [
     { kunci: 'matematika', nama: 'Matematika' }, { kunci: 'bahasa_indonesia', nama: 'Bahasa Indonesia' }, { kunci: 'ipas', nama: 'IPAS' },
